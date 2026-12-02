@@ -59,6 +59,7 @@ CTDL-Project4-XiTrum/
 ├── tests/                          # Bộ script PowerShell kiểm thử tự động toàn diện
 ├── .gitignore
 ├── CONTRIBUTING.md                 # Quy trình đóng góp, phân nhánh, kiểm thử & chuẩn C++ V2
+├── LICENSE                         # Giấy phép mã nguồn mở MIT
 ├── SECURITY.md                     # Chính sách bảo mật & an toàn dữ liệu
 ├── main.cpp                        # Điểm khởi chạy chương trình
 └── README.md
