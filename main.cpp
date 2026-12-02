@@ -9,7 +9,7 @@
  **********************************************************/
 int main()
 {
-    UngDung objUngDung;
-    objUngDung.chay();
-    return 0;
+	UngDung objUngDung;
+	objUngDung.chay();
+	return 0;
 }

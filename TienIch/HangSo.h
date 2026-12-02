@@ -91,44 +91,44 @@ const int SO_TRUONG_MUC_DON = 3;
 
 enum ChiSoTruongNgay
 {
-    TRUONG_NGAY = 0,
-    TRUONG_THANG = 1,
-    TRUONG_NAM = 2
+	TRUONG_NGAY = 0,
+	TRUONG_THANG = 1,
+	TRUONG_NAM = 2
 };
 
 enum ChiSoTruongHangHoa
 {
-    TRUONG_HH_MA = 0,
-    TRUONG_HH_TEN = 1,
-    TRUONG_HH_NOI_SX = 2,
-    TRUONG_HH_MAU = 3,
-    TRUONG_HH_GIA = 4,
-    TRUONG_HH_NGAY = 5,
-    TRUONG_HH_SO_LUONG = 6
+	TRUONG_HH_MA = 0,
+	TRUONG_HH_TEN = 1,
+	TRUONG_HH_NOI_SX = 2,
+	TRUONG_HH_MAU = 3,
+	TRUONG_HH_GIA = 4,
+	TRUONG_HH_NGAY = 5,
+	TRUONG_HH_SO_LUONG = 6
 };
 
 enum ChiSoTruongTaiKhoan
 {
-    TRUONG_TK_USER = 0,
-    TRUONG_TK_MAT_KHAU = 1
+	TRUONG_TK_USER = 0,
+	TRUONG_TK_MAT_KHAU = 1
 };
 
 enum ChiSoTruongDonHang
 {
-    TRUONG_DH_STT = 0,
-    TRUONG_DH_TEN = 1,
-    TRUONG_DH_DIA_CHI = 2,
-    TRUONG_DH_SDT = 3,
-    TRUONG_DH_NGAY = 4,
-    TRUONG_DH_TONG_TIEN = 5,
-    TRUONG_DH_CAC_MUC = 6
+	TRUONG_DH_STT = 0,
+	TRUONG_DH_TEN = 1,
+	TRUONG_DH_DIA_CHI = 2,
+	TRUONG_DH_SDT = 3,
+	TRUONG_DH_NGAY = 4,
+	TRUONG_DH_TONG_TIEN = 5,
+	TRUONG_DH_CAC_MUC = 6
 };
 
 enum ChiSoTruongMucDon
 {
-    TRUONG_MUC_MA = 0,
-    TRUONG_MUC_SO_LUONG = 1,
-    TRUONG_MUC_THANH_TIEN = 2
+	TRUONG_MUC_MA = 0,
+	TRUONG_MUC_SO_LUONG = 1,
+	TRUONG_MUC_THANH_TIEN = 2
 };
 
 #endif
