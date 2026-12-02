@@ -189,13 +189,13 @@ KetQuaDangNhap CuaHang::dangNhap() const
         cout << "\n";
 
         string strUser = "";
-        if (!GiaoDien::nhapDangNhap("    User     : ", false, strUser))
+        if (!GiaoDien::nhapDangNhap("    User     : ", false, strUser, GiaoDien::XANH_LA))
         {
             return DANG_NHAP_THOAT_ESC;
         }
 
         string strMatKhau = "";
-        if (!GiaoDien::nhapDangNhap("    Password : ", true, strMatKhau))
+        if (!GiaoDien::nhapDangNhap("    Password : ", true, strMatKhau, GiaoDien::XANH_LA))
         {
             return DANG_NHAP_THOAT_ESC;
         }

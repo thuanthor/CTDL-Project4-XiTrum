@@ -66,7 +66,7 @@ public:
      * @return      false neu nhan ESC, true neu nhan Enter
      **********************************************************/
     static bool nhapDangNhap(const std::string& strNhan, const bool bAnMatKhau,
-                             std::string& strKetQua);
+                             std::string& strKetQua, const MauSac eMauNhan = XANH_LA);
 
 private:
     static bool& mauHoatDong();

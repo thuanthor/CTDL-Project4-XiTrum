@@ -119,11 +119,7 @@ void GiaoDien::inTieuDeDangNhap()
     cout << "\n";
     GiaoDien::datMau(VANG);
     cout << "  *******************************************\n";
-    cout << "  *";
-    GiaoDien::datMau(XANH_NGOC);
-    cout << "            DANG NHAP HE THONG           ";
-    GiaoDien::datMau(VANG);
-    cout << "*\n";
+    cout << "  *            DANG NHAP HE THONG           *\n";
     cout << "  *******************************************\n";
     GiaoDien::datMau(MAC_DINH);
 }
@@ -345,9 +341,10 @@ void GiaoDien::tamDung(const string& strNhan)
     getline(cin, strBoQua);
 }
 
-bool GiaoDien::nhapDangNhap(const string& strNhan, const bool bAnMatKhau, string& strKetQua)
+bool GiaoDien::nhapDangNhap(const string& strNhan, const bool bAnMatKhau, string& strKetQua,
+                            const MauSac eMauNhan)
 {
-    GiaoDien::datMau(XANH_NGOC);
+    GiaoDien::datMau(eMauNhan);
     cout << strNhan;
     GiaoDien::datMau(MAC_DINH);
     cout << flush;
