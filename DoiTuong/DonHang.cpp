@@ -14,9 +14,9 @@ DonHang::DonHang() : _iSoThuTu(0), _lTongTien(0)
 
 DonHang::DonHang(const int iSoThuTu, const string& strTenKhach,
                  const string& strDiaChi, const string& strSoDienThoai,
-                 const NgayThang& ngayDat)
+                 const NgayThang& objNgayDat)
     : _iSoThuTu(iSoThuTu), _strTenKhach(strTenKhach), _strDiaChi(strDiaChi),
-      _strSoDienThoai(strSoDienThoai), _ngayDat(ngayDat), _lTongTien(0)
+      _strSoDienThoai(strSoDienThoai), _objNgayDat(objNgayDat), _lTongTien(0)
 {
 }
 
@@ -42,7 +42,7 @@ const string& DonHang::laySoDienThoai() const
 
 const NgayThang& DonHang::layNgayDat() const
 {
-    return this->_ngayDat;
+    return this->_objNgayDat;
 }
 
 long long DonHang::layTongTien() const
@@ -52,18 +52,18 @@ long long DonHang::layTongTien() const
 
 const DanhSachLienKet<MucDonHang>& DonHang::layCacMuc() const
 {
-    return this->_cacMuc;
+    return this->_dsCacMuc;
 }
 
-void DonHang::themMuc(const MucDonHang& mucMoi)
+void DonHang::themMuc(const MucDonHang& objMucMoi)
 {
-    this->_cacMuc.themCuoi(mucMoi);
-    this->_lTongTien += mucMoi.layThanhTien();
+    this->_dsCacMuc.themCuoi(objMucMoi);
+    this->_lTongTien += objMucMoi.layThanhTien();
 }
 
 bool DonHang::coMaHang(const string& strMaHang) const
 {
-    const Node<MucDonHang>* pChay = this->_cacMuc.layDau();
+    const Node<MucDonHang>* pChay = this->_dsCacMuc.layDau();
     while (pChay != NULL)
     {
         if (pChay->layDuLieu().layMaHang() == strMaHang)
@@ -78,25 +78,25 @@ bool DonHang::coMaHang(const string& strMaHang) const
 string DonHang::chuyenThanhChuoi() const
 {
     string strCacMuc = "";
-    const Node<MucDonHang>* pChay = this->_cacMuc.layDau();
+    const Node<MucDonHang>* pChay = this->_dsCacMuc.layDau();
     while (pChay != NULL)
     {
         if (!strCacMuc.empty())
         {
             strCacMuc += ",";
         }
-        const MucDonHang& muc = pChay->layDuLieu();
-        strCacMuc += muc.layMaHang() + ":" + to_string(muc.laySoLuong()) + ":" +
-                     to_string(muc.layThanhTien());
+        const MucDonHang& objMuc = pChay->layDuLieu();
+        strCacMuc += objMuc.layMaHang() + ":" + to_string(objMuc.laySoLuong()) + ":" +
+                     to_string(objMuc.layThanhTien());
         pChay = pChay->layTiep();
     }
     return to_string(this->_iSoThuTu) + "|" + this->_strTenKhach + "|" +
            this->_strDiaChi + "|" + this->_strSoDienThoai + "|" +
-           this->_ngayDat.chuyenThanhChuoi() + "|" + to_string(this->_lTongTien) + "|" +
+           this->_objNgayDat.chuyenThanhChuoi() + "|" + to_string(this->_lTongTien) + "|" +
            strCacMuc;
 }
 
-bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
+bool DonHang::taoTuChuoi(const string& strDong, DonHang& objKetQua)
 {
     vector<string> vecPhan = XuLiChuoi::tachChuoi(strDong, '|');
     if (static_cast<int>(vecPhan.size()) != SO_TRUONG_DON_HANG)
@@ -130,8 +130,8 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
         return false;
     }
 
-    NgayThang ngayDat;
-    if (!NgayThang::taoTuChuoi(vecPhan[TRUONG_DH_NGAY], ngayDat))
+    NgayThang objNgayDat;
+    if (!NgayThang::taoTuChuoi(vecPhan[TRUONG_DH_NGAY], objNgayDat))
     {
         return false;
     }
@@ -143,7 +143,7 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
         return false;
     }
 
-    DonHang donMoi(static_cast<int>(lSoThuTu), strTen, strDiaChi, strSdt, ngayDat);
+    DonHang objDonMoi(static_cast<int>(lSoThuTu), strTen, strDiaChi, strSdt, objNgayDat);
     vector<string> vecMuc = XuLiChuoi::tachChuoi(vecPhan[TRUONG_DH_CAC_MUC], ',');
     if (vecMuc.empty())
     {
@@ -158,7 +158,7 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
             return false;
         }
         string strMa = "";
-        if (!KiemTra::maHang(vecTruong[TRUONG_MUC_MA], strMa, strLoi) || donMoi.coMaHang(strMa))
+        if (!KiemTra::maHang(vecTruong[TRUONG_MUC_MA], strMa, strLoi) || objDonMoi.coMaHang(strMa))
         {
             return false;
         }
@@ -174,12 +174,12 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
         {
             return false;
         }
-        donMoi.themMuc(MucDonHang(strMa, static_cast<int>(lSoLuong), lThanhTien));
+        objDonMoi.themMuc(MucDonHang(strMa, static_cast<int>(lSoLuong), lThanhTien));
     }
-    if (lTongTienFile != donMoi.layTongTien())
+    if (lTongTienFile != objDonMoi.layTongTien())
     {
         return false;
     }
-    ketQua = donMoi;
+    objKetQua = objDonMoi;
     return true;
 }

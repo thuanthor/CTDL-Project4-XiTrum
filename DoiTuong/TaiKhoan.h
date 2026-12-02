@@ -21,7 +21,7 @@ public:
      * @Description Doc 1 dong tu file Admin.txt (dinh dang user|password)
      * @return      true neu hop le, false neu sai dinh dang
      **********************************************************/
-    static bool taoTuChuoi(const std::string& strDong, TaiKhoan& ketQua);
+    static bool taoTuChuoi(const std::string& strDong, TaiKhoan& objKetQua);
 
 private:
     std::string _strUser;

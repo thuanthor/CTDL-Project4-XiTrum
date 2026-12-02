@@ -74,24 +74,24 @@ bool NgayThang::hopLe() const
     return (this->_iNgay >= NGAY_TOI_THIEU && this->_iNgay <= iSoNgayToiDa);
 }
 
-bool NgayThang::lonHon(const NgayThang& khac) const
+bool NgayThang::lonHon(const NgayThang& objKhac) const
 {
-    if (this->_iNam != khac._iNam)
+    if (this->_iNam != objKhac._iNam)
     {
-        return (this->_iNam > khac._iNam);
+        return (this->_iNam > objKhac._iNam);
     }
-    if (this->_iThang != khac._iThang)
+    if (this->_iThang != objKhac._iThang)
     {
-        return (this->_iThang > khac._iThang);
+        return (this->_iThang > objKhac._iThang);
     }
-    return (this->_iNgay > khac._iNgay);
+    return (this->_iNgay > objKhac._iNgay);
 }
 
 NgayThang NgayThang::homNay()
 {
     const int NAM_GOC_TM = 1900;
-    time_t thoiGianHienTai = time(0);
-    tm* pThoiGian = localtime(&thoiGianHienTai);
+    time_t tThoiGianHienTai = time(0);
+    tm* pThoiGian = localtime(&tThoiGianHienTai);
     if (pThoiGian == NULL)
     {
         return NgayThang();
@@ -107,7 +107,7 @@ string NgayThang::chuyenThanhChuoi() const
     return strNgay + "/" + strThang + "/" + to_string(this->_iNam);
 }
 
-bool NgayThang::taoTuChuoi(const string& strChuoi, NgayThang& ketQua)
+bool NgayThang::taoTuChuoi(const string& strChuoi, NgayThang& objKetQua)
 {
     vector<string> vecPhan = XuLiChuoi::tachChuoi(strChuoi, '/');
     if (static_cast<int>(vecPhan.size()) != SO_TRUONG_NGAY)
@@ -136,12 +136,12 @@ bool NgayThang::taoTuChuoi(const string& strChuoi, NgayThang& ketQua)
         return false;
     }
 
-    NgayThang ngayTam(stoi(vecPhan[TRUONG_NGAY]), stoi(vecPhan[TRUONG_THANG]),
-                      stoi(vecPhan[TRUONG_NAM]));
-    if (!ngayTam.hopLe())
+    NgayThang objNgayTam(stoi(vecPhan[TRUONG_NGAY]), stoi(vecPhan[TRUONG_THANG]),
+                         stoi(vecPhan[TRUONG_NAM]));
+    if (!objNgayTam.hopLe())
     {
         return false;
     }
-    ketQua = ngayTam;
+    objKetQua = objNgayTam;
     return true;
 }

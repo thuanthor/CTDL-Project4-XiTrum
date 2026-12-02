@@ -15,7 +15,7 @@ void UngDung::chay()
     GiaoDien::khoiTao();
     GiaoDien::inBanner();
     GiaoDien::inDong("\n  Dang tai du lieu tu file...", GiaoDien::XAM);
-    this->_cuaHang.taiDuLieu();
+    this->_objCuaHang.taiDuLieu();
     GiaoDien::tamDung("Nhan Enter de bat dau...");
 
     bool bTiepTuc = true;
@@ -34,15 +34,15 @@ void UngDung::chay()
         switch (iLuaChon)
         {
             case MENU_CHINH_HIEN_THI:
-                this->_cuaHang.hienThiHangHoa();
+                this->_objCuaHang.hienThiHangHoa();
                 bTiepTuc = this->hoiTiepTucSauChucNang();
                 break;
             case MENU_CHINH_TIM_KIEM:
-                this->_cuaHang.timKiemHangHoa();
+                this->_objCuaHang.timKiemHangHoa();
                 bTiepTuc = this->hoiTiepTucSauChucNang();
                 break;
             case MENU_CHINH_DAT_HANG:
-                this->_cuaHang.datHang();
+                this->_objCuaHang.datHang();
                 bTiepTuc = this->hoiTiepTucSauChucNang();
                 break;
             case MENU_CHINH_QUAN_LI:
@@ -72,7 +72,7 @@ bool UngDung::hoiTiepTucSauChucNang() const
 
 bool UngDung::chayKhuVucQuanLi()
 {
-    KetQuaDangNhap eKetQua = this->_cuaHang.dangNhap();
+    KetQuaDangNhap eKetQua = this->_objCuaHang.dangNhap();
     if (eKetQua != DANG_NHAP_THANH_CONG)
     {
         switch (eKetQua)
@@ -107,7 +107,7 @@ bool UngDung::chayKhuVucQuanLi()
         switch (iLuaChon)
         {
             case MENU_QUAN_LI_XU_LI_DON:
-                this->_cuaHang.xuLiDonHang();
+                this->_objCuaHang.xuLiDonHang();
                 if (!this->hoiTiepTucSauChucNang())
                 {
                     return false;
@@ -146,21 +146,21 @@ bool UngDung::chayMenuHangHoa()
         switch (iLuaChon)
         {
             case MENU_HANG_HOA_THEM:
-                this->_cuaHang.themHangHoa();
+                this->_objCuaHang.themHangHoa();
                 if (!this->hoiTiepTucSauChucNang())
                 {
                     return false;
                 }
                 break;
             case MENU_HANG_HOA_XOA:
-                this->_cuaHang.xoaHangHoa();
+                this->_objCuaHang.xoaHangHoa();
                 if (!this->hoiTiepTucSauChucNang())
                 {
                     return false;
                 }
                 break;
             case MENU_HANG_HOA_CAP_NHAT:
-                this->_cuaHang.capNhatSoLuong();
+                this->_objCuaHang.capNhatSoLuong();
                 if (!this->hoiTiepTucSauChucNang())
                 {
                     return false;

@@ -35,7 +35,7 @@ public:
      * @Description So sanh ngay hien tai co lon hon ngay khac khong
      * @return      true neu lon hon, false neu nho hon hoac bang
      **********************************************************/
-    bool lonHon(const NgayThang& khac) const;
+    bool lonHon(const NgayThang& objKhac) const;
 
     /**********************************************************
      * @Description Lay ngay hien tai tu dong ho he thong
@@ -53,7 +53,7 @@ public:
      * @Description Phan tich chuoi dd/mm/yyyy thanh doi tuong NgayThang
      * @return      true neu dung dinh dang va ton tai tren lich
      **********************************************************/
-    static bool taoTuChuoi(const std::string& strChuoi, NgayThang& ketQua);
+    static bool taoTuChuoi(const std::string& strChuoi, NgayThang& objKetQua);
 
 private:
     int _iNgay;

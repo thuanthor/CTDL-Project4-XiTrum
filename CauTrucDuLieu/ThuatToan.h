@@ -42,14 +42,14 @@ public:
      **********************************************************/
     template <class DataType, class KhoaType>
     static void timKiemTuyenTinh(const std::vector<const DataType*>& vecNguon,
-                                 const KhoaType& tuKhoa,
+                                 const KhoaType& objTuKhoa,
                                  bool (*pHamKhop)(const DataType*, const KhoaType&),
                                  std::vector<const DataType*>& vecKetQua)
     {
         vecKetQua.clear();
         for (size_t iViTri = 0; iViTri < vecNguon.size(); ++iViTri)
         {
-            if (pHamKhop(vecNguon[iViTri], tuKhoa))
+            if (pHamKhop(vecNguon[iViTri], objTuKhoa))
             {
                 vecKetQua.push_back(vecNguon[iViTri]);
             }

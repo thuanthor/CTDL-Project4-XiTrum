@@ -133,8 +133,8 @@ vector<string> XuLiChuoi::tachChuoi(const string& strChuoi, const char cPhanCach
 {
     vector<string> vecKetQua;
     string strPhan = "";
-    istringstream luongChuoi(strChuoi);
-    while (getline(luongChuoi, strPhan, cPhanCach))
+    istringstream ssLuongChuoi(strChuoi);
+    while (getline(ssLuongChuoi, strPhan, cPhanCach))
     {
         vecKetQua.push_back(strPhan);
     }

@@ -12,18 +12,18 @@ public:
     {
     }
 
-    DanhSachLienKet(const DanhSachLienKet<DataType>& khac)
+    DanhSachLienKet(const DanhSachLienKet<DataType>& dsKhac)
         : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
-        this->saoChep(khac);
+        this->saoChep(dsKhac);
     }
 
-    DanhSachLienKet<DataType>& operator=(const DanhSachLienKet<DataType>& khac)
+    DanhSachLienKet<DataType>& operator=(const DanhSachLienKet<DataType>& dsKhac)
     {
-        if (this != &khac)
+        if (this != &dsKhac)
         {
             this->xoaTatCa();
-            this->saoChep(khac);
+            this->saoChep(dsKhac);
         }
         return *this;
     }
@@ -37,9 +37,9 @@ public:
      * @Description Them mot phan tu moi vao cuoi danh sach - O(1)
      * @return      void
      **********************************************************/
-    void themCuoi(const DataType& duLieu)
+    void themCuoi(const DataType& objDuLieu)
     {
-        Node<DataType>* pNutMoi = new Node<DataType>(duLieu);
+        Node<DataType>* pNutMoi = new Node<DataType>(objDuLieu);
         if (this->_pDau == NULL)
         {
             this->_pDau = pNutMoi;
@@ -90,12 +90,12 @@ public:
     }
 
 private:
-    void saoChep(const DanhSachLienKet<DataType>& khac)
+    void saoChep(const DanhSachLienKet<DataType>& dsKhac)
     {
-        const Node<DataType>* pChay = khac._pDau;
+        const Node<DataType>* pChay = dsKhac._pDau;
         while (pChay != NULL)
         {
-            this->themCuoi(pChay->_data);
+            this->themCuoi(pChay->_objDuLieu);
             pChay = pChay->_pNext;
         }
     }

@@ -5,7 +5,7 @@
 
 int main()
 {
-    UngDung ungDung;
-    ungDung.chay();
+    UngDung objUngDung;
+    objUngDung.chay();
     return 0;
 }

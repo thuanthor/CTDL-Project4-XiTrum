@@ -19,10 +19,10 @@ HangHoa::HangHoa(const string& strMaHang)
 
 HangHoa::HangHoa(const string& strMaHang, const string& strTenHang,
                  const string& strNoiSanXuat, const string& strMauSac,
-                 const long long lGiaBan, const NgayThang& ngayNhapKho,
+                 const long long lGiaBan, const NgayThang& objNgayNhapKho,
                  const int iSoLuong)
     : _strMaHang(strMaHang), _strTenHang(strTenHang), _strNoiSanXuat(strNoiSanXuat),
-      _strMauSac(strMauSac), _lGiaBan(lGiaBan), _ngayNhapKho(ngayNhapKho),
+      _strMauSac(strMauSac), _lGiaBan(lGiaBan), _objNgayNhapKho(objNgayNhapKho),
       _iSoLuong(iSoLuong)
 {
 }
@@ -54,7 +54,7 @@ long long HangHoa::layGiaBan() const
 
 const NgayThang& HangHoa::layNgayNhapKho() const
 {
-    return this->_ngayNhapKho;
+    return this->_objNgayNhapKho;
 }
 
 int HangHoa::laySoLuong() const
@@ -67,24 +67,24 @@ void HangHoa::datSoLuong(const int iSoLuong)
     this->_iSoLuong = iSoLuong;
 }
 
-bool HangHoa::operator<(const HangHoa& khac) const
+bool HangHoa::operator<(const HangHoa& objKhac) const
 {
-    return (this->_strMaHang < khac._strMaHang);
+    return (this->_strMaHang < objKhac._strMaHang);
 }
 
-bool HangHoa::operator>(const HangHoa& khac) const
+bool HangHoa::operator>(const HangHoa& objKhac) const
 {
-    return (this->_strMaHang > khac._strMaHang);
+    return (this->_strMaHang > objKhac._strMaHang);
 }
 
 string HangHoa::chuyenThanhChuoi() const
 {
     return this->_strMaHang + "|" + this->_strTenHang + "|" + this->_strNoiSanXuat + "|" +
            this->_strMauSac + "|" + to_string(this->_lGiaBan) + "|" +
-           this->_ngayNhapKho.chuyenThanhChuoi() + "|" + to_string(this->_iSoLuong);
+           this->_objNgayNhapKho.chuyenThanhChuoi() + "|" + to_string(this->_iSoLuong);
 }
 
-bool HangHoa::taoTuChuoi(const string& strDong, HangHoa& ketQua)
+bool HangHoa::taoTuChuoi(const string& strDong, HangHoa& objKetQua)
 {
     vector<string> vecPhan = XuLiChuoi::tachChuoi(strDong, '|');
     if (static_cast<int>(vecPhan.size()) != SO_TRUONG_HANG_HOA)
@@ -123,8 +123,8 @@ bool HangHoa::taoTuChuoi(const string& strDong, HangHoa& ketQua)
         return false;
     }
 
-    NgayThang ngayNhap;
-    if (!KiemTra::ngayNhapKho(vecPhan[TRUONG_HH_NGAY], ngayNhap, strLoi))
+    NgayThang objNgayNhap;
+    if (!KiemTra::ngayNhapKho(vecPhan[TRUONG_HH_NGAY], objNgayNhap, strLoi))
     {
         return false;
     }
@@ -136,7 +136,7 @@ bool HangHoa::taoTuChuoi(const string& strDong, HangHoa& ketQua)
         return false;
     }
 
-    ketQua = HangHoa(strMa, strTen, strNoi, strMau, lGia, ngayNhap, static_cast<int>(lSoLuong));
+    objKetQua = HangHoa(strMa, strTen, strNoi, strMau, lGia, objNgayNhap, static_cast<int>(lSoLuong));
     return true;
 }
 

@@ -24,10 +24,10 @@ public:
      * @Description Chen phan tu moi vao cay BST (khong chen trung khoa)
      * @return      true neu chen thanh cong, false neu trung khoa
      **********************************************************/
-    bool chen(const DataType& duLieu)
+    bool chen(const DataType& objDuLieu)
     {
         bool bDaChen = false;
-        this->_pGoc = this->chenDeQuy(this->_pGoc, duLieu, bDaChen);
+        this->_pGoc = this->chenDeQuy(this->_pGoc, objDuLieu, bDaChen);
         if (bDaChen)
         {
             ++this->_iSoPhanTu;
@@ -39,43 +39,43 @@ public:
      * @Description Tim kiem phan tu tren BST theo vat mau chua khoa
      * @return      Pointer tro den DataType hoac NULL neu khong thay
      **********************************************************/
-    DataType* timKiem(const DataType& khoaMau)
+    DataType* timKiem(const DataType& objKhoaMau)
     {
         NutCay<DataType>* pChay = this->_pGoc;
         while (pChay != NULL)
         {
-            if (khoaMau < pChay->_data)
+            if (objKhoaMau < pChay->_objDuLieu)
             {
                 pChay = pChay->_pTrai;
             }
-            else if (khoaMau > pChay->_data)
+            else if (objKhoaMau > pChay->_objDuLieu)
             {
                 pChay = pChay->_pPhai;
             }
             else
             {
-                return &pChay->_data;
+                return &pChay->_objDuLieu;
             }
         }
         return NULL;
     }
 
-    const DataType* timKiem(const DataType& khoaMau) const
+    const DataType* timKiem(const DataType& objKhoaMau) const
     {
         const NutCay<DataType>* pChay = this->_pGoc;
         while (pChay != NULL)
         {
-            if (khoaMau < pChay->_data)
+            if (objKhoaMau < pChay->_objDuLieu)
             {
                 pChay = pChay->_pTrai;
             }
-            else if (khoaMau > pChay->_data)
+            else if (objKhoaMau > pChay->_objDuLieu)
             {
                 pChay = pChay->_pPhai;
             }
             else
             {
-                return &pChay->_data;
+                return &pChay->_objDuLieu;
             }
         }
         return NULL;
@@ -85,10 +85,10 @@ public:
      * @Description Xoa phan tu khoi BST (xu li du 3 truong hop xoa nut)
      * @return      true neu xoa thanh cong, false neu khong tim thay
      **********************************************************/
-    bool xoa(const DataType& khoaMau)
+    bool xoa(const DataType& objKhoaMau)
     {
         bool bDaXoa = false;
-        this->_pGoc = this->xoaDeQuy(this->_pGoc, khoaMau, bDaXoa);
+        this->_pGoc = this->xoaDeQuy(this->_pGoc, objKhoaMau, bDaXoa);
         if (bDaXoa)
         {
             --this->_iSoPhanTu;
@@ -127,20 +127,20 @@ private:
     CayNhiPhanTimKiem(const CayNhiPhanTimKiem<DataType>&);
     CayNhiPhanTimKiem<DataType>& operator=(const CayNhiPhanTimKiem<DataType>&);
 
-    NutCay<DataType>* chenDeQuy(NutCay<DataType>* pNut, const DataType& duLieu, bool& bDaChen)
+    NutCay<DataType>* chenDeQuy(NutCay<DataType>* pNut, const DataType& objDuLieu, bool& bDaChen)
     {
         if (pNut == NULL)
         {
             bDaChen = true;
-            return new NutCay<DataType>(duLieu);
+            return new NutCay<DataType>(objDuLieu);
         }
-        if (duLieu < pNut->_data)
+        if (objDuLieu < pNut->_objDuLieu)
         {
-            pNut->_pTrai = this->chenDeQuy(pNut->_pTrai, duLieu, bDaChen);
+            pNut->_pTrai = this->chenDeQuy(pNut->_pTrai, objDuLieu, bDaChen);
         }
-        else if (duLieu > pNut->_data)
+        else if (objDuLieu > pNut->_objDuLieu)
         {
-            pNut->_pPhai = this->chenDeQuy(pNut->_pPhai, duLieu, bDaChen);
+            pNut->_pPhai = this->chenDeQuy(pNut->_pPhai, objDuLieu, bDaChen);
         }
         else
         {
@@ -159,20 +159,20 @@ private:
         return pChay;
     }
 
-    NutCay<DataType>* xoaDeQuy(NutCay<DataType>* pNut, const DataType& khoaMau, bool& bDaXoa)
+    NutCay<DataType>* xoaDeQuy(NutCay<DataType>* pNut, const DataType& objKhoaMau, bool& bDaXoa)
     {
         if (pNut == NULL)
         {
             bDaXoa = false;
             return NULL;
         }
-        if (khoaMau < pNut->_data)
+        if (objKhoaMau < pNut->_objDuLieu)
         {
-            pNut->_pTrai = this->xoaDeQuy(pNut->_pTrai, khoaMau, bDaXoa);
+            pNut->_pTrai = this->xoaDeQuy(pNut->_pTrai, objKhoaMau, bDaXoa);
         }
-        else if (khoaMau > pNut->_data)
+        else if (objKhoaMau > pNut->_objDuLieu)
         {
-            pNut->_pPhai = this->xoaDeQuy(pNut->_pPhai, khoaMau, bDaXoa);
+            pNut->_pPhai = this->xoaDeQuy(pNut->_pPhai, objKhoaMau, bDaXoa);
         }
         else
         {
@@ -193,9 +193,9 @@ private:
             }
             // Truong hop 3: co du 2 con -> thay bang nut nho nhat cua cay con phai
             NutCay<DataType>* pTheMang = this->timNutNhoNhat(pNut->_pPhai);
-            pNut->_data = pTheMang->_data;
+            pNut->_objDuLieu = pTheMang->_objDuLieu;
             bool bXoaTam = false;
-            pNut->_pPhai = this->xoaDeQuy(pNut->_pPhai, pTheMang->_data, bXoaTam);
+            pNut->_pPhai = this->xoaDeQuy(pNut->_pPhai, pTheMang->_objDuLieu, bXoaTam);
         }
         return pNut;
     }
@@ -207,7 +207,7 @@ private:
             return;
         }
         this->duyetLNR(pNut->_pTrai, vecKetQua);
-        vecKetQua.push_back(&pNut->_data);
+        vecKetQua.push_back(&pNut->_objDuLieu);
         this->duyetLNR(pNut->_pPhai, vecKetQua);
     }
 

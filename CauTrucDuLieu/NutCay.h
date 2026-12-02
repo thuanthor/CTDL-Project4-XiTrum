@@ -10,24 +10,24 @@ template <class DataType>
 class NutCay
 {
 public:
-    explicit NutCay(const DataType& duLieu) : _data(duLieu), _pTrai(NULL), _pPhai(NULL)
+    explicit NutCay(const DataType& objDuLieu) : _objDuLieu(objDuLieu), _pTrai(NULL), _pPhai(NULL)
     {
     }
 
     DataType& layDuLieu()
     {
-        return this->_data;
+        return this->_objDuLieu;
     }
 
     const DataType& layDuLieu() const
     {
-        return this->_data;
+        return this->_objDuLieu;
     }
 
     friend class CayNhiPhanTimKiem<DataType>;
 
 private:
-    DataType _data;
+    DataType _objDuLieu;
     NutCay<DataType>* _pTrai;
     NutCay<DataType>* _pPhai;
 };

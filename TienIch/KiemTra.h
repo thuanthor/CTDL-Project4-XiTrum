@@ -62,7 +62,7 @@ public:
      * @Description Kiem tra ngay nhap kho dd/mm/yyyy va khong o tuong lai
      * @return      true neu hop le, false va gan strLoi neu vi pham
      **********************************************************/
-    static bool ngayNhapKho(const std::string& strVao, NgayThang& ngayKetQua,
+    static bool ngayNhapKho(const std::string& strVao, NgayThang& objNgayKetQua,
                             std::string& strLoi);
 };
 

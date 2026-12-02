@@ -29,16 +29,16 @@ void CuaHang::taiDuLieu()
 void CuaHang::hienThiHangHoa() const
 {
     GiaoDien::inTieuDe("THONG TIN HANG HOA");
-    if (this->_cayHangHoa.laRong())
+    if (this->_bstHangHoa.laRong())
     {
         GiaoDien::thongBaoThongTin("Hien chua co hang hoa nao trong kho.");
         return;
     }
 
     vector<const HangHoa*> vecDanhSach;
-    this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
+    this->_bstHangHoa.layDanhSachLNR(vecDanhSach);
     CuaHang::inBangHangHoa(vecDanhSach);
-    GiaoDien::inDong("  Tong so mat hang: " + to_string(this->_cayHangHoa.kichThuoc()) +
+    GiaoDien::inDong("  Tong so mat hang: " + to_string(this->_bstHangHoa.kichThuoc()) +
                          "  (Dang hien thi theo Ma hang tang dan - duyet LNR cay BST)",
                      GiaoDien::XANH_NGOC);
 
@@ -62,7 +62,7 @@ void CuaHang::hienThiHangHoa() const
         if (strChon == CHON_SAP_XEP_GIA_TANG || strChon == CHON_SAP_XEP_GIA_GIAM ||
             strChon == CHON_SAP_XEP_TEN || strChon == CHON_SAP_XEP_MA)
         {
-            this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
+            this->_bstHangHoa.layDanhSachLNR(vecDanhSach);
             string strMoTa = "Ma hang tang dan (duyet LNR cay BST)";
             if (strChon == CHON_SAP_XEP_GIA_TANG)
             {
@@ -93,7 +93,7 @@ void CuaHang::hienThiHangHoa() const
 void CuaHang::timKiemHangHoa() const
 {
     GiaoDien::inTieuDe("TIM KIEM THONG TIN HANG HOA");
-    if (this->_cayHangHoa.laRong())
+    if (this->_bstHangHoa.laRong())
     {
         GiaoDien::thongBaoThongTin("Hien chua co hang hoa nao de tim kiem.");
         return;
@@ -110,7 +110,7 @@ void CuaHang::timKiemHangHoa() const
 
     string strTuKhoaThuong = XuLiChuoi::chuyenChuThuong(strTuKhoa);
     vector<const HangHoa*> vecTatCa;
-    this->_cayHangHoa.layDanhSachLNR(vecTatCa);
+    this->_bstHangHoa.layDanhSachLNR(vecTatCa);
 
     vector<const HangHoa*> vecKetQua;
     ThuatToan::timKiemTuyenTinh(vecTatCa, strTuKhoaThuong, &HangHoa::khopTenThuong, vecKetQua);
@@ -161,27 +161,27 @@ void CuaHang::datHang()
         return;
     }
 
-    DonHang donMoi(this->_iSoDonTiepTheo, strTenKhach, strDiaChi, strSoDienThoai, NgayThang::homNay());
+    DonHang objDonMoi(this->_iSoDonTiepTheo, strTenKhach, strDiaChi, strSoDienThoai, NgayThang::homNay());
     do
     {
-        if (!this->nhapMotMucDonHang(donMoi))
+        if (!this->nhapMotMucDonHang(objDonMoi))
         {
             return;
         }
     } while (GiaoDien::hoiCoKhong("  Ban co muon dat them ma hang khac vao don nay? (c/k): "));
 
-    this->inChiTietDon(donMoi);
+    this->inChiTietDon(objDonMoi);
     if (!GiaoDien::hoiCoKhong("  Xac nhan dat don hang nay? (c/k): "))
     {
         GiaoDien::thongBaoThongTin("Da huy dat hang.");
         return;
     }
 
-    this->_hangDoiDon.them(donMoi);
+    this->_hdDonHang.them(objDonMoi);
     ++this->_iSoDonTiepTheo;
     this->ghiFileDonHang();
     GiaoDien::thongBaoThanhCong("Don hang dang cho xu li (Don so " +
-                                to_string(donMoi.laySoThuTu()) +
+                                to_string(objDonMoi.laySoThuTu()) +
                                 "). Da luu vao file " + this->_strFileDonHang + ".");
 }
 
@@ -235,46 +235,46 @@ KetQuaDangNhap CuaHang::dangNhap() const
 void CuaHang::xuLiDonHang()
 {
     GiaoDien::inTieuDe("XU LI DON HANG (HANG DOI FIFO)");
-    if (this->_hangDoiDon.laRong())
+    if (this->_hdDonHang.laRong())
     {
         GiaoDien::thongBaoThongTin("Hien khong co don hang nao dang cho xu li.");
         return;
     }
 
-    GiaoDien::inDong("  Co " + to_string(this->_hangDoiDon.kichThuoc()) +
+    GiaoDien::inDong("  Co " + to_string(this->_hdDonHang.kichThuoc()) +
                          " don hang dang cho (don dat truoc xu li truoc):",
                      GiaoDien::VANG);
     this->inBangDonCho();
 
-    DonHang donDau = this->_hangDoiDon.layDau();
+    DonHang objDonDau = this->_hdDonHang.layDau();
     GiaoDien::inDong("\n  Don hang duoc xu li tiep theo (dong mau vang - dau hang doi):",
                      GiaoDien::VANG);
-    this->inChiTietDon(donDau);
+    this->inChiTietDon(objDonDau);
 
     if (!GiaoDien::hoiCoKhong("  Xac nhan xu li don hang so " +
-                              to_string(donDau.laySoThuTu()) + "? (c/k): "))
+                              to_string(objDonDau.laySoThuTu()) + "? (c/k): "))
     {
         GiaoDien::thongBaoThongTin("Chua xu li don hang. Don van nam trong danh sach cho.");
         return;
     }
 
     string strLyDoLoi = "";
-    if (!this->kiemTraDuKhoChoDon(donDau, strLyDoLoi))
+    if (!this->kiemTraDuKhoChoDon(objDonDau, strLyDoLoi))
     {
-        this->_hangDoiDon.boDau();
+        this->_hdDonHang.boDau();
         this->ghiFileDonHang();
         GiaoDien::thongBaoLoi("Khong the xu li don hang so " +
-                              to_string(donDau.laySoThuTu()) + ": " + strLyDoLoi);
+                              to_string(objDonDau.laySoThuTu()) + ": " + strLyDoLoi);
         GiaoDien::thongBaoThongTin("Da huy don hang nay khoi hang doi va cap nhat " +
                                    this->_strFileDonHang + ".");
         return;
     }
 
-    this->truTonKhoTheoDon(donDau);
-    this->_hangDoiDon.boDau();
+    this->truTonKhoTheoDon(objDonDau);
+    this->_hdDonHang.boDau();
     this->ghiFileHangHoa();
     this->ghiFileDonHang();
-    GiaoDien::thongBaoThanhCong("Da xu li xong don hang so " + to_string(donDau.laySoThuTu()) +
+    GiaoDien::thongBaoThanhCong("Da xu li xong don hang so " + to_string(objDonDau.laySoThuTu()) +
                                 ". Da xoa khoi " + this->_strFileDonHang +
                                 " va cap nhat so luong trong " + this->_strFileHangHoa + ".");
 }
@@ -290,7 +290,7 @@ void CuaHang::themHangHoa()
         CuaHang::baoLoiVaHuy(strLoi);
         return;
     }
-    if (this->_cayHangHoa.timKiem(HangHoa(strMa)) != NULL)
+    if (this->_bstHangHoa.timKiem(HangHoa(strMa)) != NULL)
     {
         CuaHang::baoLoiVaHuy("Ma hang khong hop le: ma hang " + strMa +
                              " da ton tai trong he thong, khong duoc trung.");
@@ -328,8 +328,9 @@ void CuaHang::themHangHoa()
         return;
     }
 
-    NgayThang ngayNhap;
-    if (!KiemTra::ngayNhapKho(GiaoDien::nhapDong("  Ngay nhap (dd/mm/yyyy)  : "), ngayNhap, strLoi))
+    NgayThang objNgayNhap;
+    if (!KiemTra::ngayNhapKho(GiaoDien::nhapDong("  Ngay nhap (dd/mm/yyyy)  : "),
+                              objNgayNhap, strLoi))
     {
         CuaHang::baoLoiVaHuy(strLoi);
         return;
@@ -343,8 +344,9 @@ void CuaHang::themHangHoa()
         return;
     }
 
-    HangHoa hangMoi(strMa, strTen, strNoi, strMau, lGia, ngayNhap, static_cast<int>(lSoLuong));
-    this->_cayHangHoa.chen(hangMoi);
+    HangHoa objHangMoi(strMa, strTen, strNoi, strMau, lGia, objNgayNhap,
+                       static_cast<int>(lSoLuong));
+    this->_bstHangHoa.chen(objHangMoi);
     this->ghiFileHangHoa();
     GiaoDien::thongBaoThanhCong("Da them hang hoa " + strMa + " - " + strTen +
                                 " va luu vao file " + this->_strFileHangHoa + ".");
@@ -353,7 +355,7 @@ void CuaHang::themHangHoa()
 void CuaHang::xoaHangHoa()
 {
     GiaoDien::inTieuDe("XOA HANG HOA THEO MA HANG");
-    if (this->_cayHangHoa.laRong())
+    if (this->_bstHangHoa.laRong())
     {
         GiaoDien::thongBaoThongTin("Danh sach hang hoa dang rong.");
         return;
@@ -369,7 +371,7 @@ void CuaHang::xoaHangHoa()
         return;
     }
 
-    const HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(strMa));
+    const HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(strMa));
     if (pHang == NULL)
     {
         CuaHang::baoLoiVaHuy("Khong hop le: Ma hang " + strMa + " khong ton tai trong danh sach.");
@@ -395,7 +397,7 @@ void CuaHang::xoaHangHoa()
         return;
     }
 
-    this->_cayHangHoa.xoa(HangHoa(strMa));
+    this->_bstHangHoa.xoa(HangHoa(strMa));
     this->ghiFileHangHoa();
     GiaoDien::thongBaoThanhCong("Da xoa hang hoa " + strMa + " va cap nhat file " +
                                 this->_strFileHangHoa + ".");
@@ -404,7 +406,7 @@ void CuaHang::xoaHangHoa()
 void CuaHang::capNhatSoLuong()
 {
     GiaoDien::inTieuDe("CAP NHAT SO LUONG HANG HOA");
-    if (this->_cayHangHoa.laRong())
+    if (this->_bstHangHoa.laRong())
     {
         GiaoDien::thongBaoThongTin("Danh sach hang hoa dang rong.");
         return;
@@ -421,7 +423,7 @@ void CuaHang::capNhatSoLuong()
         return;
     }
 
-    HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(strMa));
+    HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(strMa));
     if (pHang == NULL)
     {
         CuaHang::baoLoiVaHuy("Khong hop le: Ma hang " + strMa + " khong ton tai trong danh sach.");
@@ -459,9 +461,9 @@ void CuaHang::capNhatSoLuong()
 
 void CuaHang::docFileHangHoa()
 {
-    ifstream fileDoc;
-    fileDoc.open(this->_strFileHangHoa.c_str());
-    if (!fileDoc.is_open())
+    ifstream ifsDoc;
+    ifsDoc.open(this->_strFileHangHoa.c_str());
+    if (!ifsDoc.is_open())
     {
         GiaoDien::thongBaoThongTin("Chua co file " + this->_strFileHangHoa +
                                    ", se tu dong tao khi luu du lieu.");
@@ -471,7 +473,7 @@ void CuaHang::docFileHangHoa()
     int iSoDongLoi = 0;
     bool bLaDongDau = true;
     string strDong = "";
-    while (getline(fileDoc, strDong))
+    while (getline(ifsDoc, strDong))
     {
         if (bLaDongDau)
         {
@@ -483,13 +485,13 @@ void CuaHang::docFileHangHoa()
         {
             continue;
         }
-        HangHoa hangDoc;
-        if (!HangHoa::taoTuChuoi(strDong, hangDoc) || !this->_cayHangHoa.chen(hangDoc))
+        HangHoa objHangDoc;
+        if (!HangHoa::taoTuChuoi(strDong, objHangDoc) || !this->_bstHangHoa.chen(objHangDoc))
         {
             ++iSoDongLoi;
         }
     }
-    fileDoc.close();
+    ifsDoc.close();
 
     if (iSoDongLoi > 0)
     {
@@ -500,28 +502,28 @@ void CuaHang::docFileHangHoa()
 
 void CuaHang::ghiFileHangHoa() const
 {
-    ofstream fileGhi;
-    fileGhi.open(this->_strFileHangHoa.c_str());
-    if (!fileGhi.is_open())
+    ofstream ofsGhi;
+    ofsGhi.open(this->_strFileHangHoa.c_str());
+    if (!ofsGhi.is_open())
     {
         GiaoDien::thongBaoLoi("Khong the mo file " + this->_strFileHangHoa + " de ghi du lieu.");
         return;
     }
 
     vector<const HangHoa*> vecDanhSach;
-    this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
+    this->_bstHangHoa.layDanhSachLNR(vecDanhSach);
     for (size_t iChiSo = 0; iChiSo < vecDanhSach.size(); ++iChiSo)
     {
-        fileGhi << vecDanhSach[iChiSo]->chuyenThanhChuoi() << "\n";
+        ofsGhi << vecDanhSach[iChiSo]->chuyenThanhChuoi() << "\n";
     }
-    fileGhi.close();
+    ofsGhi.close();
 }
 
 void CuaHang::docFileAdmin()
 {
-    ifstream fileDoc;
-    fileDoc.open(this->_strFileAdmin.c_str());
-    if (!fileDoc.is_open())
+    ifstream ifsDoc;
+    ifsDoc.open(this->_strFileAdmin.c_str());
+    if (!ifsDoc.is_open())
     {
         GiaoDien::thongBaoLoi("Khong tim thay file " + this->_strFileAdmin + "!");
         return;
@@ -530,7 +532,7 @@ void CuaHang::docFileAdmin()
     int iSoDongLoi = 0;
     bool bLaDongDau = true;
     string strDong = "";
-    while (getline(fileDoc, strDong))
+    while (getline(ifsDoc, strDong))
     {
         if (bLaDongDau)
         {
@@ -542,17 +544,17 @@ void CuaHang::docFileAdmin()
         {
             continue;
         }
-        TaiKhoan taiKhoanDoc;
-        if (TaiKhoan::taoTuChuoi(strDong, taiKhoanDoc))
+        TaiKhoan objTaiKhoanDoc;
+        if (TaiKhoan::taoTuChuoi(strDong, objTaiKhoanDoc))
         {
-            this->_dsTaiKhoan.themCuoi(taiKhoanDoc);
+            this->_dsTaiKhoan.themCuoi(objTaiKhoanDoc);
         }
         else
         {
             ++iSoDongLoi;
         }
     }
-    fileDoc.close();
+    ifsDoc.close();
 
     if (iSoDongLoi > 0)
     {
@@ -566,9 +568,9 @@ void CuaHang::docFileDonHang()
     const string TIEN_TO_NEXT = "#NEXT|";
     const int DO_DAI_CHU_SO_STT_TOI_DA = 9;
 
-    ifstream fileDoc;
-    fileDoc.open(this->_strFileDonHang.c_str());
-    if (!fileDoc.is_open())
+    ifstream ifsDoc;
+    ifsDoc.open(this->_strFileDonHang.c_str());
+    if (!ifsDoc.is_open())
     {
         GiaoDien::thongBaoThongTin("Chua co file " + this->_strFileDonHang +
                                    ", se tu dong tao khi co don hang moi.");
@@ -580,7 +582,7 @@ void CuaHang::docFileDonHang()
     int iSoTuTieuDe = SO_DON_BAT_DAU;
     bool bLaDongDau = true;
     string strDong = "";
-    while (getline(fileDoc, strDong))
+    while (getline(ifsDoc, strDong))
     {
         if (bLaDongDau)
         {
@@ -606,13 +608,13 @@ void CuaHang::docFileDonHang()
         {
             continue;
         }
-        DonHang donDoc;
-        if (DonHang::taoTuChuoi(strDong, donDoc))
+        DonHang objDonDoc;
+        if (DonHang::taoTuChuoi(strDong, objDonDoc))
         {
-            this->_hangDoiDon.them(donDoc);
-            if (donDoc.laySoThuTu() > iSoLonNhat)
+            this->_hdDonHang.them(objDonDoc);
+            if (objDonDoc.laySoThuTu() > iSoLonNhat)
             {
-                iSoLonNhat = donDoc.laySoThuTu();
+                iSoLonNhat = objDonDoc.laySoThuTu();
             }
         }
         else
@@ -620,7 +622,7 @@ void CuaHang::docFileDonHang()
             ++iSoDongLoi;
         }
     }
-    fileDoc.close();
+    ifsDoc.close();
 
     this->_iSoDonTiepTheo = (iSoTuTieuDe > iSoLonNhat) ? iSoTuTieuDe : (iSoLonNhat + 1);
     if (iSoDongLoi > 0)
@@ -632,25 +634,25 @@ void CuaHang::docFileDonHang()
 
 void CuaHang::ghiFileDonHang() const
 {
-    ofstream fileGhi;
-    fileGhi.open(this->_strFileDonHang.c_str());
-    if (!fileGhi.is_open())
+    ofstream ofsGhi;
+    ofsGhi.open(this->_strFileDonHang.c_str());
+    if (!ofsGhi.is_open())
     {
         GiaoDien::thongBaoLoi("Khong the mo file " + this->_strFileDonHang + " de ghi du lieu.");
         return;
     }
 
-    fileGhi << "#NEXT|" << this->_iSoDonTiepTheo << "\n";
-    const Node<DonHang>* pChay = this->_hangDoiDon.layNutDau();
+    ofsGhi << "#NEXT|" << this->_iSoDonTiepTheo << "\n";
+    const Node<DonHang>* pChay = this->_hdDonHang.layNutDau();
     while (pChay != NULL)
     {
-        fileGhi << pChay->layDuLieu().chuyenThanhChuoi() << "\n";
+        ofsGhi << pChay->layDuLieu().chuyenThanhChuoi() << "\n";
         pChay = pChay->layTiep();
     }
-    fileGhi.close();
+    ofsGhi.close();
 }
 
-bool CuaHang::nhapMotMucDonHang(DonHang& donHang) const
+bool CuaHang::nhapMotMucDonHang(DonHang& objDonHang) const
 {
     cout << "\n";
     string strLoi = "";
@@ -660,13 +662,13 @@ bool CuaHang::nhapMotMucDonHang(DonHang& donHang) const
         CuaHang::baoLoiVaHuy(strLoi);
         return false;
     }
-    if (donHang.coMaHang(strMa))
+    if (objDonHang.coMaHang(strMa))
     {
         CuaHang::baoLoiVaHuy("Khong hop le: Ma hang " + strMa + " da co trong don hang nay.");
         return false;
     }
 
-    const HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(strMa));
+    const HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(strMa));
     if (pHang == NULL)
     {
         CuaHang::baoLoiVaHuy("Khong hop le: Ma hang " + strMa + " khong ton tai trong he thong.");
@@ -704,7 +706,7 @@ bool CuaHang::nhapMotMucDonHang(DonHang& donHang) const
         return false;
     }
 
-    donHang.themMuc(MucDonHang(strMa, static_cast<int>(lSoLuong), pHang->layGiaBan() * lSoLuong));
+    objDonHang.themMuc(MucDonHang(strMa, static_cast<int>(lSoLuong), pHang->layGiaBan() * lSoLuong));
     return true;
 }
 
@@ -725,16 +727,16 @@ void CuaHang::inBangDonCho() const
 
     vector<vector<string> > vecBang;
     vector<GiaoDien::MauSac> vecMau;
-    const Node<DonHang>* pChay = this->_hangDoiDon.layNutDau();
+    const Node<DonHang>* pChay = this->_hdDonHang.layNutDau();
     while (pChay != NULL)
     {
-        const DonHang& don = pChay->layDuLieu();
+        const DonHang& objDon = pChay->layDuLieu();
         vector<string> vecDong;
-        vecDong.push_back(to_string(don.laySoThuTu()));
-        vecDong.push_back(don.layTenKhach());
-        vecDong.push_back(don.laySoDienThoai());
-        vecDong.push_back(don.layNgayDat().chuyenThanhChuoi());
-        vecDong.push_back(XuLiChuoi::dinhDangTien(don.layTongTien()));
+        vecDong.push_back(to_string(objDon.laySoThuTu()));
+        vecDong.push_back(objDon.layTenKhach());
+        vecDong.push_back(objDon.laySoDienThoai());
+        vecDong.push_back(objDon.layNgayDat().chuyenThanhChuoi());
+        vecDong.push_back(XuLiChuoi::dinhDangTien(objDon.layTongTien()));
         vecBang.push_back(vecDong);
         vecMau.push_back(vecBang.size() == CHI_SO_DON_DAU_TIEN ? GiaoDien::VANG : GiaoDien::MAC_DINH);
         pChay = pChay->layTiep();
@@ -742,23 +744,23 @@ void CuaHang::inBangDonCho() const
     GiaoDien::inBang(vecCot, vecBang, vecMau);
 }
 
-bool CuaHang::kiemTraDuKhoChoDon(const DonHang& donHang, string& strLyDoLoi) const
+bool CuaHang::kiemTraDuKhoChoDon(const DonHang& objDonHang, string& strLyDoLoi) const
 {
     strLyDoLoi = "";
-    const Node<MucDonHang>* pChay = donHang.layCacMuc().layDau();
+    const Node<MucDonHang>* pChay = objDonHang.layCacMuc().layDau();
     while (pChay != NULL)
     {
-        const MucDonHang& muc = pChay->layDuLieu();
-        const HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(muc.layMaHang()));
+        const MucDonHang& objMuc = pChay->layDuLieu();
+        const HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(objMuc.layMaHang()));
         if (pHang == NULL)
         {
-            strLyDoLoi = "Ma hang " + muc.layMaHang() + " khong con ton tai trong kho.";
+            strLyDoLoi = "Ma hang " + objMuc.layMaHang() + " khong con ton tai trong kho.";
             return false;
         }
-        if (pHang->laySoLuong() < muc.laySoLuong())
+        if (pHang->laySoLuong() < objMuc.laySoLuong())
         {
-            strLyDoLoi = "Ma hang " + muc.layMaHang() + " khong du so luong (can " +
-                         to_string(muc.laySoLuong()) + ", ton kho " +
+            strLyDoLoi = "Ma hang " + objMuc.layMaHang() + " khong du so luong (can " +
+                         to_string(objMuc.laySoLuong()) + ", ton kho " +
                          to_string(pHang->laySoLuong()) + ").";
             return false;
         }
@@ -767,16 +769,16 @@ bool CuaHang::kiemTraDuKhoChoDon(const DonHang& donHang, string& strLyDoLoi) con
     return true;
 }
 
-void CuaHang::truTonKhoTheoDon(const DonHang& donHang)
+void CuaHang::truTonKhoTheoDon(const DonHang& objDonHang)
 {
-    const Node<MucDonHang>* pChay = donHang.layCacMuc().layDau();
+    const Node<MucDonHang>* pChay = objDonHang.layCacMuc().layDau();
     while (pChay != NULL)
     {
-        const MucDonHang& muc = pChay->layDuLieu();
-        HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(muc.layMaHang()));
+        const MucDonHang& objMuc = pChay->layDuLieu();
+        HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(objMuc.layMaHang()));
         if (pHang != NULL)
         {
-            pHang->datSoLuong(pHang->laySoLuong() - muc.laySoLuong());
+            pHang->datSoLuong(pHang->laySoLuong() - objMuc.laySoLuong());
         }
         pChay = pChay->layTiep();
     }
@@ -805,7 +807,7 @@ bool CuaHang::kiemTraTaiKhoan(const string& strUser, const string& strMatKhau) c
 int CuaHang::soLuongDaGiu(const string& strMaHang) const
 {
     int iTong = 0;
-    const Node<DonHang>* pDon = this->_hangDoiDon.layNutDau();
+    const Node<DonHang>* pDon = this->_hdDonHang.layNutDau();
     while (pDon != NULL)
     {
         const Node<MucDonHang>* pMuc = pDon->layDuLieu().layCacMuc().layDau();
@@ -825,7 +827,7 @@ int CuaHang::soLuongDaGiu(const string& strMaHang) const
 bool CuaHang::coHangDeDat() const
 {
     vector<const HangHoa*> vecDanhSach;
-    this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
+    this->_bstHangHoa.layDanhSachLNR(vecDanhSach);
     for (size_t iChiSo = 0; iChiSo < vecDanhSach.size(); ++iChiSo)
     {
         int iConLai = vecDanhSach[iChiSo]->laySoLuong() -
@@ -841,7 +843,7 @@ bool CuaHang::coHangDeDat() const
 void CuaHang::inBangTatCaHangHoa() const
 {
     vector<const HangHoa*> vecDanhSach;
-    this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
+    this->_bstHangHoa.layDanhSachLNR(vecDanhSach);
     CuaHang::inBangHangHoa(vecDanhSach);
 }
 
@@ -870,23 +872,23 @@ void CuaHang::inBangHangHoa(const vector<const HangHoa*>& vecHangHoa)
     vector<GiaoDien::MauSac> vecMau;
     for (size_t iChiSo = 0; iChiSo < vecHangHoa.size(); ++iChiSo)
     {
-        const HangHoa& hang = *vecHangHoa[iChiSo];
+        const HangHoa& objHang = *vecHangHoa[iChiSo];
         vector<string> vecDong;
         vecDong.push_back(to_string(iChiSo + 1));
-        vecDong.push_back(hang.layMa());
-        vecDong.push_back(hang.layTen());
-        vecDong.push_back(hang.layNoiSanXuat());
-        vecDong.push_back(hang.layMauSac());
-        vecDong.push_back(XuLiChuoi::dinhDangTien(hang.layGiaBan()));
-        vecDong.push_back(hang.layNgayNhapKho().chuyenThanhChuoi());
-        vecDong.push_back(hang.laySoLuong() == 0 ? "Het hang" : to_string(hang.laySoLuong()));
+        vecDong.push_back(objHang.layMa());
+        vecDong.push_back(objHang.layTen());
+        vecDong.push_back(objHang.layNoiSanXuat());
+        vecDong.push_back(objHang.layMauSac());
+        vecDong.push_back(XuLiChuoi::dinhDangTien(objHang.layGiaBan()));
+        vecDong.push_back(objHang.layNgayNhapKho().chuyenThanhChuoi());
+        vecDong.push_back(objHang.laySoLuong() == 0 ? "Het hang" : to_string(objHang.laySoLuong()));
         vecBang.push_back(vecDong);
-        vecMau.push_back(hang.laySoLuong() == 0 ? GiaoDien::DO : GiaoDien::MAC_DINH);
+        vecMau.push_back(objHang.laySoLuong() == 0 ? GiaoDien::DO : GiaoDien::MAC_DINH);
     }
     GiaoDien::inBang(vecCot, vecBang, vecMau);
 }
 
-void CuaHang::inChiTietDon(const DonHang& donHang) const
+void CuaHang::inChiTietDon(const DonHang& objDonHang) const
 {
     const int RONG_MA = 4;
     const int RONG_TEN = 22;
@@ -894,12 +896,12 @@ void CuaHang::inChiTietDon(const DonHang& donHang) const
     const int RONG_THANH_TIEN = 16;
 
     vector<pair<string, string> > vecTruong;
-    vecTruong.push_back(make_pair(string("Khach hang"), donHang.layTenKhach()));
-    vecTruong.push_back(make_pair(string("Dia chi"), donHang.layDiaChi()));
-    vecTruong.push_back(make_pair(string("So dien thoai"), donHang.laySoDienThoai()));
-    vecTruong.push_back(make_pair(string("Ngay dat"), donHang.layNgayDat().chuyenThanhChuoi()));
+    vecTruong.push_back(make_pair(string("Khach hang"), objDonHang.layTenKhach()));
+    vecTruong.push_back(make_pair(string("Dia chi"), objDonHang.layDiaChi()));
+    vecTruong.push_back(make_pair(string("So dien thoai"), objDonHang.laySoDienThoai()));
+    vecTruong.push_back(make_pair(string("Ngay dat"), objDonHang.layNgayDat().chuyenThanhChuoi()));
     cout << "\n";
-    GiaoDien::inThongTin("DON HANG SO " + to_string(donHang.laySoThuTu()), vecTruong);
+    GiaoDien::inThongTin("DON HANG SO " + to_string(objDonHang.laySoThuTu()), vecTruong);
 
     vector<CotBang> vecCot;
     vecCot.push_back(CotBang("Ma", RONG_MA));
@@ -908,20 +910,20 @@ void CuaHang::inChiTietDon(const DonHang& donHang) const
     vecCot.push_back(CotBang("Thanh tien (VND)", RONG_THANH_TIEN, true));
 
     vector<vector<string> > vecBang;
-    const Node<MucDonHang>* pChay = donHang.layCacMuc().layDau();
+    const Node<MucDonHang>* pChay = objDonHang.layCacMuc().layDau();
     while (pChay != NULL)
     {
-        const MucDonHang& muc = pChay->layDuLieu();
-        const HangHoa* pHang = this->_cayHangHoa.timKiem(HangHoa(muc.layMaHang()));
+        const MucDonHang& objMuc = pChay->layDuLieu();
+        const HangHoa* pHang = this->_bstHangHoa.timKiem(HangHoa(objMuc.layMaHang()));
         vector<string> vecDong;
-        vecDong.push_back(muc.layMaHang());
+        vecDong.push_back(objMuc.layMaHang());
         vecDong.push_back(pHang != NULL ? pHang->layTen() : "(da xoa)");
-        vecDong.push_back(to_string(muc.laySoLuong()));
-        vecDong.push_back(XuLiChuoi::dinhDangTien(muc.layThanhTien()));
+        vecDong.push_back(to_string(objMuc.laySoLuong()));
+        vecDong.push_back(XuLiChuoi::dinhDangTien(objMuc.layThanhTien()));
         vecBang.push_back(vecDong);
         pChay = pChay->layTiep();
     }
     GiaoDien::inBang(vecCot, vecBang);
     GiaoDien::inDongNoiBat("TONG TIEN :",
-                           XuLiChuoi::dinhDangTien(donHang.layTongTien()) + " VND");
+                           XuLiChuoi::dinhDangTien(objDonHang.layTongTien()) + " VND");
 }

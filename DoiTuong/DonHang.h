@@ -13,7 +13,7 @@ public:
     DonHang();
     DonHang(const int iSoThuTu, const std::string& strTenKhach,
             const std::string& strDiaChi, const std::string& strSoDienThoai,
-            const NgayThang& ngayDat);
+            const NgayThang& objNgayDat);
 
     int laySoThuTu() const;
     const std::string& layTenKhach() const;
@@ -27,7 +27,7 @@ public:
      * @Description Them mot mat hang vao don va cong don tong tien
      * @return      void
      **********************************************************/
-    void themMuc(const MucDonHang& mucMoi);
+    void themMuc(const MucDonHang& objMucMoi);
 
     /**********************************************************
      * @Description Kiem tra ma hang da ton tai trong don hang nay chua
@@ -45,16 +45,16 @@ public:
      * @Description Doc va kiem tra 1 dong tu file DonHang.txt
      * @return      true neu hop le, false neu sai dinh dang/rang buoc
      **********************************************************/
-    static bool taoTuChuoi(const std::string& strDong, DonHang& ketQua);
+    static bool taoTuChuoi(const std::string& strDong, DonHang& objKetQua);
 
 private:
     int _iSoThuTu;
     std::string _strTenKhach;
     std::string _strDiaChi;
     std::string _strSoDienThoai;
-    NgayThang _ngayDat;
+    NgayThang _objNgayDat;
     long long _lTongTien;
-    DanhSachLienKet<MucDonHang> _cacMuc;
+    DanhSachLienKet<MucDonHang> _dsCacMuc;
 };
 
 #endif

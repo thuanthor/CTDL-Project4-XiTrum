@@ -84,10 +84,10 @@ private:
     void docFileDonHang();
     void ghiFileDonHang() const;
 
-    bool nhapMotMucDonHang(DonHang& donHang) const;
+    bool nhapMotMucDonHang(DonHang& objDonHang) const;
     void inBangDonCho() const;
-    bool kiemTraDuKhoChoDon(const DonHang& donHang, std::string& strLyDoLoi) const;
-    void truTonKhoTheoDon(const DonHang& donHang);
+    bool kiemTraDuKhoChoDon(const DonHang& objDonHang, std::string& strLyDoLoi) const;
+    void truTonKhoTheoDon(const DonHang& objDonHang);
 
     static void baoLoiVaHuy(const std::string& strNoiDungLoi);
     bool kiemTraTaiKhoan(const std::string& strUser, const std::string& strMatKhau) const;
@@ -95,10 +95,10 @@ private:
     bool coHangDeDat() const;
     void inBangTatCaHangHoa() const;
     static void inBangHangHoa(const std::vector<const HangHoa*>& vecHangHoa);
-    void inChiTietDon(const DonHang& donHang) const;
+    void inChiTietDon(const DonHang& objDonHang) const;
 
-    CayNhiPhanTimKiem<HangHoa> _cayHangHoa;
-    HangDoi<DonHang> _hangDoiDon;
+    CayNhiPhanTimKiem<HangHoa> _bstHangHoa;
+    HangDoi<DonHang> _hdDonHang;
     DanhSachLienKet<TaiKhoan> _dsTaiKhoan;
     std::string _strFileHangHoa;
     std::string _strFileDonHang;

@@ -26,7 +26,7 @@ bool TaiKhoan::khop(const string& strUser, const string& strMatKhau) const
     return (this->_strUser == strUser && this->_strMatKhau == strMatKhau);
 }
 
-bool TaiKhoan::taoTuChuoi(const string& strDong, TaiKhoan& ketQua)
+bool TaiKhoan::taoTuChuoi(const string& strDong, TaiKhoan& objKetQua)
 {
     vector<string> vecPhan = XuLiChuoi::tachChuoi(strDong, '|');
     if (static_cast<int>(vecPhan.size()) != SO_TRUONG_TAI_KHOAN)
@@ -37,6 +37,6 @@ bool TaiKhoan::taoTuChuoi(const string& strDong, TaiKhoan& ketQua)
     {
         return false;
     }
-    ketQua = TaiKhoan(vecPhan[TRUONG_TK_USER], vecPhan[TRUONG_TK_MAT_KHAU]);
+    objKetQua = TaiKhoan(vecPhan[TRUONG_TK_USER], vecPhan[TRUONG_TK_MAT_KHAU]);
     return true;
 }

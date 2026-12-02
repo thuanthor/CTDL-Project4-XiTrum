@@ -12,17 +12,17 @@ public:
     {
     }
 
-    HangDoi(const HangDoi<DataType>& khac) : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
+    HangDoi(const HangDoi<DataType>& hdKhac) : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
-        this->saoChep(khac);
+        this->saoChep(hdKhac);
     }
 
-    HangDoi<DataType>& operator=(const HangDoi<DataType>& khac)
+    HangDoi<DataType>& operator=(const HangDoi<DataType>& hdKhac)
     {
-        if (this != &khac)
+        if (this != &hdKhac)
         {
             this->xoaTatCa();
-            this->saoChep(khac);
+            this->saoChep(hdKhac);
         }
         return *this;
     }
@@ -36,9 +36,9 @@ public:
      * @Description Enqueue: Them phan tu vao cuoi hang doi
      * @return      void
      **********************************************************/
-    void them(const DataType& duLieu)
+    void them(const DataType& objDuLieu)
     {
-        Node<DataType>* pNutMoi = new Node<DataType>(duLieu);
+        Node<DataType>* pNutMoi = new Node<DataType>(objDuLieu);
         if (this->_pCuoi == NULL)
         {
             this->_pDau = pNutMoi;
@@ -59,7 +59,7 @@ public:
      **********************************************************/
     const DataType& layDau() const
     {
-        return this->_pDau->_data;
+        return this->_pDau->_objDuLieu;
     }
 
     /**********************************************************
@@ -106,12 +106,12 @@ public:
     }
 
 private:
-    void saoChep(const HangDoi<DataType>& khac)
+    void saoChep(const HangDoi<DataType>& hdKhac)
     {
-        const Node<DataType>* pChay = khac._pDau;
+        const Node<DataType>* pChay = hdKhac._pDau;
         while (pChay != NULL)
         {
-            this->them(pChay->_data);
+            this->them(pChay->_objDuLieu);
             pChay = pChay->_pNext;
         }
     }

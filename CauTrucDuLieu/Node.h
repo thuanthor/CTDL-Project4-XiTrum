@@ -13,18 +13,18 @@ template <class DataType>
 class Node
 {
 public:
-    explicit Node(const DataType& duLieu) : _data(duLieu), _pNext(NULL)
+    explicit Node(const DataType& objDuLieu) : _objDuLieu(objDuLieu), _pNext(NULL)
     {
     }
 
     DataType& layDuLieu()
     {
-        return this->_data;
+        return this->_objDuLieu;
     }
 
     const DataType& layDuLieu() const
     {
-        return this->_data;
+        return this->_objDuLieu;
     }
 
     Node<DataType>* layTiep()
@@ -41,7 +41,7 @@ public:
     friend class HangDoi<DataType>;
 
 private:
-    DataType _data;
+    DataType _objDuLieu;
     Node<DataType>* _pNext;
 };
 

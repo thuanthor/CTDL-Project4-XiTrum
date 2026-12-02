@@ -43,7 +43,7 @@ private:
     int docLuaChon() const;
     void baoLuaChonSai() const;
 
-    CuaHang _cuaHang;
+    CuaHang _objCuaHang;
 };
 
 #endif

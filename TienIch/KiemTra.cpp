@@ -181,7 +181,7 @@ bool KiemTra::soDienThoai(const string& strVao, string& strKetQua, string& strLo
     return true;
 }
 
-bool KiemTra::ngayNhapKho(const string& strVao, NgayThang& ngayKetQua, string& strLoi)
+bool KiemTra::ngayNhapKho(const string& strVao, NgayThang& objNgayKetQua, string& strLoi)
 {
     string strChuoi = XuLiChuoi::catKhoangTrang(strVao);
     if (strChuoi.empty())
@@ -189,13 +189,13 @@ bool KiemTra::ngayNhapKho(const string& strVao, NgayThang& ngayKetQua, string& s
         strLoi = "Ngay nhap kho khong hop le: khong duoc de trong.";
         return false;
     }
-    if (!NgayThang::taoTuChuoi(strChuoi, ngayKetQua))
+    if (!NgayThang::taoTuChuoi(strChuoi, objNgayKetQua))
     {
         strLoi = "Ngay nhap kho khong hop le: phai dung dinh dang dd/mm/yyyy "
                  "va la ngay ton tai trong lich (vd: 15/10/2026).";
         return false;
     }
-    if (ngayKetQua.lonHon(NgayThang::homNay()))
+    if (objNgayKetQua.lonHon(NgayThang::homNay()))
     {
         strLoi = "Ngay nhap kho khong hop le: khong duoc lon hon ngay hien tai (" +
                  NgayThang::homNay().chuyenThanhChuoi() + ").";
