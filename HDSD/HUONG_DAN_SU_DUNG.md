@@ -22,7 +22,7 @@
 Chương trình mô phỏng hệ thống quản lí bán hàng online của một website thương mại điện tử với 2 phân hệ chính:
 * **Phân hệ Khách hàng:** Xem bảng danh sách sản phẩm (kèm sắp xếp đa tiêu chí), tìm kiếm sản phẩm theo tên, đặt đơn hàng online (mỗi đơn có thể đặt nhiều mặt hàng khác nhau).
 * **Phân hệ Nhân viên Quản lí (yêu cầu đăng nhập):** Xử lí đơn hàng theo đúng thứ tự hàng đợi **FIFO** (*đơn đặt trước xử lí trước*), thêm mặt hàng mới, xóa mặt hàng và cập nhật số lượng tồn kho.
-* **Đồng bộ file tức thì:** Mọi thao tác làm thay đổi dữ liệu đều được đọc/ghi trực tiếp trên 3 file văn bản `HangHoa.txt`, `DonHang.txt` và `Admin.txt`.
+* **Đồng bộ file tức thì:** Mọi thao tác làm thay đổi dữ liệu đều được đọc/ghi trực tiếp trên 3 file văn bản đặt trong thư mục `DuLieu/`: `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt` và `DuLieu/Admin.txt` (hỗ trợ đọc an toàn kể cả khi file được lưu kèm UTF-8 BOM).
 
 ---
 
@@ -57,40 +57,46 @@ flowchart TD
 
 | Nhóm | Tên file | Vai trò & Nội dung cài đặt |
 | :--- | :--- | :--- |
-| **Chương 2 (Thuật toán)** | `ThuatToan.h` | Cài đặt `template` cho **Selection Sort** (`sapXepChon`) và **Linear Search** (`timKiemTuyenTinh`). |
-| **Chương 3 (DSLK Đơn)** | `Node.h`, `DanhSachLienKet.h` | Lớp `template` Danh sách liên kết đơn quản lí danh sách tài khoản Admin và các mục hàng trong từng đơn hàng. |
-| **Chương 4 (Hàng đợi)** | `HangDoi.h` | Lớp `template` Hàng đợi **FIFO** (`them`, `layDau`, `boDau`) quản lí các đơn hàng đang chờ xử lí. |
-| **Chương 5 (Cây BST)** | `NutCay.h`, `CayNhiPhanTimKiem.h` | Lớp `template` Cây nhị phân tìm kiếm (**BST**) lưu trữ hàng hóa theo khóa `Mã hàng` (hỗ trợ chèn, tìm kiếm, xóa đủ 3 trường hợp, duyệt trung thứ tự `LNR`). |
-| **Đối tượng dữ liệu** | `HangHoa.h/.cpp` | Lớp biểu diễn Hàng hóa (Mã hàng, Tên hàng, Nơi SX, Màu sắc, Giá bán, Ngày nhập kho, Số lượng). |
-| | `MucDonHang.h/.cpp` | Lớp biểu diễn 1 dòng mặt hàng trong đơn (Mã hàng, Số lượng đặt, Thành tiền). |
-| | `DonHang.h/.cpp` | Lớp biểu diễn Đơn hàng (STT đơn, Tên khách, Địa chỉ, SĐT, Ngày đặt, Tổng tiền, Danh sách các `MucDonHang`). |
-| | `TaiKhoan.h/.cpp` | Lớp biểu diễn Tài khoản quản lí (`user`, `password`). |
-| | `NgayThang.h/.cpp` | Lớp xử lí ngày tháng `dd/mm/yyyy` (kiểm tra năm nhuận, số ngày trong tháng, lấy ngày hệ thống). |
-| **Kiểm tra & Tiện ích** | `HangSo.h` | Định nghĩa toàn bộ các hằng số giới hạn, độ dài chuẩn, mã phím (không hard-code magic number). |
-| | `KiemTra.h/.cpp` | Kiểm tra toàn bộ ràng buộc dữ liệu đầu vào và trả về thông báo lỗi chi tiết. |
-| | `XuLiChuoi.h/.cpp` | Cắt khoảng trắng, chuyển chữ hoa/thường, tách chuỗi theo kí tự phân cách, định dạng tiền tệ VNĐ. |
-| **Giao diện & Điều khiển** | `CotBang.h/.cpp`, `GiaoDien.h/.cpp` | Vẽ banner, khung menu, bảng kẻ ô có màu ANSI/UTF-8, nhập mật khẩu ẩn dấu `*` và bắt phím `ESC`. |
-| | `CuaHang.h/.cpp` | Trung tâm xử lí nghiệp vụ cửa hàng và đọc/ghi 3 file `HangHoa.txt`, `DonHang.txt`, `Admin.txt`. |
-| | `UngDung.h/.cpp`, `main.cpp` | Khởi chạy chương trình và điều hướng hệ thống menu chính / menu con. |
+| **Chương 2 (Thuật toán)** | `CauTrucDuLieu/ThuatToan.h` | Cài đặt `template` cho **Selection Sort** (`sapXepChon`) và **Linear Search** (`timKiemTuyenTinh`). |
+| **Chương 3 (DSLK Đơn)** | `CauTrucDuLieu/Node.h`, `CauTrucDuLieu/DanhSachLienKet.h` | Lớp `template` Danh sách liên kết đơn quản lí danh sách tài khoản Admin và các mục hàng trong từng đơn hàng. |
+| **Chương 4 (Hàng đợi)** | `CauTrucDuLieu/HangDoi.h` | Lớp `template` Hàng đợi **FIFO** (`them`, `layDau`, `boDau`) quản lí các đơn hàng đang chờ xử lí. |
+| **Chương 5 (Cây BST)** | `CauTrucDuLieu/NutCay.h`, `CauTrucDuLieu/CayNhiPhanTimKiem.h` | Lớp `template` Cây nhị phân tìm kiếm (**BST**) lưu trữ hàng hóa theo khóa `Mã hàng` (hỗ trợ chèn, tìm kiếm, xóa đủ 3 trường hợp, duyệt trung thứ tự `LNR`). |
+| **Đối tượng dữ liệu** | `DoiTuong/HangHoa.h/.cpp` | Lớp biểu diễn Hàng hóa (Mã hàng, Tên hàng, Nơi SX, Màu sắc, Giá bán, Ngày nhập kho, Số lượng). |
+| | `DoiTuong/MucDonHang.h/.cpp` | Lớp biểu diễn 1 dòng mặt hàng trong đơn (Mã hàng, Số lượng đặt, Thành tiền). |
+| | `DoiTuong/DonHang.h/.cpp` | Lớp biểu diễn Đơn hàng (STT đơn, Tên khách, Địa chỉ, SĐT, Ngày đặt, Tổng tiền, Danh sách các `MucDonHang`). |
+| | `DoiTuong/TaiKhoan.h/.cpp` | Lớp biểu diễn Tài khoản quản lí (`user`, `password`). |
+| | `DoiTuong/NgayThang.h/.cpp` | Lớp xử lí ngày tháng `dd/mm/yyyy` (kiểm tra năm nhuận, số ngày trong tháng, lấy ngày hệ thống). |
+| **Kiểm tra & Tiện ích** | `TienIch/HangSo.h` | Định nghĩa toàn bộ các hằng số giới hạn, độ dài chuẩn, mã phím, chỉ số trường (không hard-code magic number). |
+| | `TienIch/KiemTra.h/.cpp` | Kiểm tra toàn bộ ràng buộc dữ liệu đầu vào (hỗ trợ tên tiếng Việt UTF-8 có dấu) và trả về thông báo lỗi chi tiết. |
+| | `TienIch/XuLiChuoi.h/.cpp` | Xóa UTF-8 BOM/CR, đếm ký tự UTF-8, cắt khoảng trắng, chuyển chữ hoa/thường, tách chuỗi, định dạng tiền tệ VNĐ. |
+| **Giao diện & Điều khiển** | `GiaoDien/CotBang.h/.cpp`, `GiaoDien/GiaoDien.h/.cpp` | Vẽ banner, khung menu, bảng kẻ ô có màu ANSI/UTF-8, màn hình đăng nhập chuẩn đề bài (khung/tiêu đề vàng, nhãn xanh lá, mật khẩu `*`, bắt phím `ESC`). |
+| | `NghiepVu/CuaHang.h/.cpp` | Trung tâm xử lí nghiệp vụ cửa hàng và đọc/ghi 3 file trong `DuLieu/`. |
+| | `NghiepVu/UngDung.h/.cpp`, `main.cpp` | Khởi chạy chương trình và điều hướng hệ thống menu chính / menu con. |
+| **Tài liệu & Kiểm thử** | `TaiLieu/BANG_TU_VIET_TAT.md`, `tests/*.ps1` | Bảng thống kê từ viết tắt & tiền tố Hungarian Notation; bộ script kiểm thử tự động trên Windows. |
 
 ---
 
 ## 3. Hướng dẫn biên dịch và khởi chạy
 
 > [!IMPORTANT]
-> Khi chạy chương trình, 3 file dữ liệu **`HangHoa.txt`**, **`DonHang.txt`** và **`Admin.txt`** phải nằm **cùng thư mục** với file thực thi `main.exe`.
+> Khi chạy chương trình từ thư mục gốc dự án, 3 file dữ liệu **`HangHoa.txt`**, **`DonHang.txt`** và **`Admin.txt`** phải nằm trong thư mục con **`DuLieu/`** (tức `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt`, `DuLieu/Admin.txt`).
 
 ### Cách 1: Chạy trực tiếp trên VS Code (Khuyên dùng)
-1. Mở **VS Code**, chọn **File $\rightarrow$ Open Folder...** và chọn thư mục `CTDL-Project5-XiTrum`.
+1. Mở **VS Code**, chọn **File $\rightarrow$ Open Folder...** và chọn thư mục gốc của dự án (`CTDL-Project4-XiTrum`).
 2. Mở file `main.cpp` và nhấn phím **`F5`** (hoặc tổ hợp **`Ctrl + Shift + B`** để build).
-3. Cấu hình trong `.vscode/tasks.json` và `.vscode/launch.json` sẽ tự động biên dịch toàn bộ các file `*.cpp` và khởi chạy `main.exe`.
+3. Cấu hình trong `.vscode/tasks.json` và `.vscode/launch.json` sẽ tự động biên dịch toàn bộ mã nguồn đa thư mục và khởi chạy `main.exe`. *(Lưu ý: nếu máy dùng MinGW/WinLibs ở thư mục khác thay vì MSYS2 `C:\msys64\ucrt64\bin`, hãy dùng Cách 2 bên dưới hoặc đổi `command` sang `g++`).*
 
 ### Cách 2: Biên dịch bằng dòng lệnh (Terminal / PowerShell / CMD / Git Bash)
-Mở Terminal tại thư mục dự án và chạy lệnh:
+Mở Terminal tại thư mục gốc dự án và chạy lệnh:
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -g *.cpp -o main.exe
+g++ -std=c++11 -Wall -Wextra -g -ICauTrucDuLieu -IDoiTuong -ITienIch -IGiaoDien -INghiepVu main.cpp DoiTuong/*.cpp TienIch/*.cpp GiaoDien/*.cpp NghiepVu/*.cpp -o main.exe
 ./main.exe
+```
+
+### Cách 3: Chạy bộ kiểm thử tự động (PowerShell)
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\he_thong_toan_dien_test.ps1
 ```
 
 ---
@@ -164,7 +170,7 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 ### 🔹 Chức năng `[3]`: Đặt hàng Online
 1. Chương trình hiển thị bảng hàng hóa hiện có để khách hàng tra cứu mã.
 2. Nhập lần lượt thông tin khách hàng:
-   * **Tên khách hàng:** Chỉ gồm chữ cái và khoảng trắng (tối thiểu 2 kí tự, không chứa chữ số).
+   * **Tên khách hàng:** Chỉ gồm chữ cái (hỗ trợ tiếng Việt có dấu UTF-8) và khoảng trắng (tối thiểu 2 kí tự UTF-8, không chứa chữ số hay kí tự đặc biệt).
    * **Địa chỉ khách hàng:** Không được để trống hoặc chỉ nhập khoảng trắng.
    * **Số điện thoại:** Đúng **10 chữ số** và bắt đầu bằng số **`0`** (ví dụ: `0901234567`).
 3. Nhập các mặt hàng cần mua:
@@ -182,9 +188,9 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 ### 🔹 Chức năng `[4]`: Quản lí (Dành cho Nhân viên)
 
 #### Bước 1: Đăng nhập hệ thống
-* Màn hình hiển thị khung `DANG NHAP HE THONG`:
+* Màn hình hiển thị khung `DANG NHAP HE THONG` (viền `*` & tiêu đề màu vàng, nhãn `User:` / `Password:` màu xanh lá theo mẫu đề bài):
   * Nhập `User` và `Password` (mật khẩu tự động mã hóa thành dấu **`*`**, có thể dùng phím `Backspace` để xóa sửa).
-  * Nhấn phím **`ESC`** bất cứ lúc nào nếu muốn thoát khỏi hệ thống.
+  * Nhấn phím **`ESC`** bất cứ lúc nào để thoát ngay khỏi hệ thống.
   * Nếu nhập sai, hệ thống báo lỗi kèm số lần sai (`1/3`, `2/3`, `3/3`) và cho phép nhập lại. **Nếu nhập sai đủ 3 lần, chương trình tự động thoát khỏi hệ thống.**
 
 #### Bước 2: Menu Quản lí (Sau khi đăng nhập thành công)
@@ -220,7 +226,7 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 | **Mã hàng** | Đúng **4 kí tự** chữ cái hoặc chữ số (`A-Z`, `0-9`), không trùng mã khi thêm mới. | `Ma hang khong hop le: phai gom DUNG 4 ky tu (ban nhap X ky tu).` |
 | **Giá bán** | Số nguyên dương từ `1.000` đến `1.000.000.000` và **phải là bội số của `1.000 VNĐ`**. | `Gia ban khong hop le: phai la boi so cua 1.000 VND (vd: 50000, 150000).` |
 | **Ngày nhập kho** | Đúng định dạng `dd/mm/yyyy`, tồn tại thực tế trên lịch (kiểm tra năm nhuận, tháng 2...) và **không lớn hơn ngày hiện tại**. | `Ngay nhap kho khong hop le: phai dung dinh dang dd/mm/yyyy va la ngay ton tai trong lich...` |
-| **Tên khách hàng** | Từ 2 kí tự trở lên, chỉ gồm chữ cái và khoảng trắng, **không chứa chữ số hoặc kí tự đặc biệt**. | `Ten khach hang khong hop le: chi duoc gom chu cai va khoang trang...` |
+| **Tên khách hàng** | Từ 2 kí tự UTF-8 trở lên, chỉ gồm chữ cái (hỗ trợ tiếng Việt có dấu UTF-8) và khoảng trắng, **không chứa chữ số hoặc kí tự đặc biệt**. | `Ten khach hang khong hop le: chi duoc gom chu cai va khoang trang...` |
 | **Số điện thoại** | Chỉ gồm chữ số `0-9`, bắt buộc **đúng 10 chữ số** và **bắt đầu bằng số `0`**. | `So dien thoai khong hop le: phai gom DUNG 10 chu so (ban nhap X chu so).` |
 | **Nơi sản xuất / Màu sắc** | Không để trống, không chứa chữ số hoặc kí tự phân cách `\|`. | `Noi san xuat / Mau sac khong hop le: khong duoc chua chu so.` |
 | **Số lượng & Số nguyên** | Không âm, chỉ gồm chữ số, tối đa 15 chữ số (`< 15` chữ số để chống tràn số). | `... khong hop le: phai la so nguyen khong am...` |
@@ -233,7 +239,7 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 
 Để kiểm chứng trực quan việc thao tác làm thay đổi dữ liệu trong file `.txt`, bạn thực hiện theo các bước sau:
 
-1. **Bước chuẩn bị:** Mở song song cửa sổ chạy chương trình (`main.exe`) ở nửa màn hình bên trái, và mở 2 file **`HangHoa.txt`**, **`DonHang.txt`** trong VS Code ở nửa màn hình bên phải.
+1. **Bước chuẩn bị:** Mở song song cửa sổ chạy chương trình (`main.exe`) ở nửa màn hình bên trái, và mở 2 file **`DuLieu/HangHoa.txt`**, **`DuLieu/DonHang.txt`** trong VS Code ở nửa màn hình bên phải.
 2. **Test Đặt hàng (Ghi file `DonHang.txt`):**
    * Chọn `[3] Đặt hàng`, nhập khách hàng mới và đặt mua mã `A002` (số lượng `2`).
    * Ngay khi xác nhận đặt hàng, quan sát file `DonHang.txt` bên phải: dòng đầu tự động tăng thành `#NEXT|4` và xuất hiện thêm dòng đơn hàng số `3`.
