@@ -5,7 +5,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("xitrum_std_test_" + [Guid]::NewGuid().ToString("N"))
 
 try {
-    $Dirs = @("CauTrucDuLieu", "DoiTuong", "TienIch", "GiaoDien", "NghiepVu")
+    $Dirs = @("src\CauTrucDuLieu", "src\DoiTuong", "src\TienIch", "src\GiaoDien", "src\NghiepVu")
     $AllFiles = @(Get-Item (Join-Path $Root "main.cpp")) +
         (Get-ChildItem -Path ($Dirs | ForEach-Object { Join-Path $Root $_ }) -Include *.h,*.cpp -Recurse)
     $Headers = $AllFiles | Where-Object { $_.Extension -eq ".h" }
@@ -87,18 +87,18 @@ try {
     $ExePath = Join-Path $TempDir "std_check.exe"
     $Sources = @(
         (Join-Path $Root "main.cpp")
-    ) + (Get-ChildItem (Join-Path $Root "DoiTuong\*.cpp") | ForEach-Object { $_.FullName }) `
-      + (Get-ChildItem (Join-Path $Root "TienIch\*.cpp") | ForEach-Object { $_.FullName }) `
-      + (Get-ChildItem (Join-Path $Root "GiaoDien\*.cpp") | ForEach-Object { $_.FullName }) `
-      + (Get-ChildItem (Join-Path $Root "NghiepVu\*.cpp") | ForEach-Object { $_.FullName })
+    ) + (Get-ChildItem (Join-Path $Root "src\DoiTuong\*.cpp") | ForEach-Object { $_.FullName }) `
+      + (Get-ChildItem (Join-Path $Root "src\TienIch\*.cpp") | ForEach-Object { $_.FullName }) `
+      + (Get-ChildItem (Join-Path $Root "src\GiaoDien\*.cpp") | ForEach-Object { $_.FullName }) `
+      + (Get-ChildItem (Join-Path $Root "src\NghiepVu\*.cpp") | ForEach-Object { $_.FullName })
 
     $BuildArgs = @(
         "-std=c++11", "-Wall", "-Wextra", "-g",
-        "-I$(Join-Path $Root 'CauTrucDuLieu')",
-        "-I$(Join-Path $Root 'DoiTuong')",
-        "-I$(Join-Path $Root 'TienIch')",
-        "-I$(Join-Path $Root 'GiaoDien')",
-        "-I$(Join-Path $Root 'NghiepVu')"
+        "-I$(Join-Path $Root 'src\CauTrucDuLieu')",
+        "-I$(Join-Path $Root 'src\DoiTuong')",
+        "-I$(Join-Path $Root 'src\TienIch')",
+        "-I$(Join-Path $Root 'src\GiaoDien')",
+        "-I$(Join-Path $Root 'src\NghiepVu')"
     ) + $Sources + @("-o", $ExePath)
 
     $BuildOut = & g++ @BuildArgs 2>&1
