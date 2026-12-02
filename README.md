@@ -1,0 +1,116 @@
+# 🛒 Chương Trình Quản Lý Bán Hàng Online — Làng Xì Trum Shop (`PRO_CTDL_4`)
+
+![Language](https://img.shields.io/badge/C%2B%2B-11-00599C?logo=cplusplus&logoColor=white)
+![Paradigm](https://img.shields.io/badge/Architecture-OOP%20%2B%20Template-2ea44f)
+![Standard](https://img.shields.io/badge/Coding%20Standard-HCMUE%20V2-orange)
+![Platform](https://img.shields.io/badge/Platform-Windows%20Console%20(UTF--8%2FANSI)-0078D6)
+
+Đồ án môn **Cấu trúc dữ liệu & Giải thuật** (Mã đề tài: **`PRO_CTDL_4`**) mô phỏng hệ thống quản lý bán hàng trực tuyến của một website thương mại điện tử. Dự án được thiết kế hoàn toàn theo hướng đối tượng (**OOP**) kết hợp khuôn hình (**C++ Template**), tự cài đặt các cấu trúc dữ liệu cốt lõi và tuân thủ nghiêm ngặt **C++ Coding Standard Version 2**.
+
+---
+
+## ✨ Tính năng & Điểm nổi bật
+
+### 1. Phân hệ Khách hàng
+- **Hiển thị danh sách hàng hóa:** Duyệt trung thứ tự (`LNR`) trên cây nhị phân tìm kiếm (**BST**) để in bảng sản phẩm theo mã hàng tăng dần, tự động đánh dấu nổi bật mặt hàng **hết hàng (`Số lượng = 0`)** và hỗ trợ sắp xếp đa tiêu chí (giá tăng/giảm, tên `A -> Z`) bằng **Selection Sort**.
+- **Tìm kiếm hàng hóa:** Tra cứu theo tên sản phẩm (khớp chuỗi con, không phân biệt hoa/thường) bằng thuật toán **Linear Search**.
+- **Đặt hàng Online:** Hỗ trợ đặt **nhiều mã hàng trong cùng một đơn hàng**, tự động kiểm tra tồn kho khả dụng (trừ đi số lượng đang được giữ bởi các đơn chờ xử lý trước đó), tính thành tiền/tổng tiền và lưu tức thì vào `DuLieu/DonHang.txt`.
+
+### 2. Phân hệ Nhân viên Quản lý
+- **Đăng nhập bảo mật:** Giao diện khung đăng nhập riêng, ẩn mật khẩu thành dấu `*` (hỗ trợ `Backspace`), bắt phím `ESC` để thoát nhanh, và tự động thoát hệ thống khi nhập sai quá **3 lần**.
+- **Xử lý đơn hàng theo hàng đợi `FIFO`:** Đơn hàng đặt trước được ưu tiên xử lý trước (`HangDoi<DonHang>`), tự động trừ tồn kho trên cây BST, loại bỏ đơn đã duyệt khỏi hàng đợi và đồng bộ ngay lập tức xuống cả `HangHoa.txt` lẫn `DonHang.txt`.
+- **Quản lý kho hàng:** Thêm hàng hóa mới (kiểm tra mã 4 ký tự không trùng, giá bán bội số `1.000 VNĐ`, ngày nhập hợp lệ), cập nhật số lượng và xóa hàng hóa (có cơ chế bảo vệ toàn vẹn nếu mặt hàng đang nằm trong đơn chờ xử lý).
+
+---
+
+## 🧠 Cấu trúc dữ liệu & Giải thuật áp dụng
+
+| Nội dung học phần | Tệp cài đặt (`src/CauTrucDuLieu/`) | Ứng dụng trong hệ thống |
+| :--- | :--- | :--- |
+| **Chương 2 — Sắp xếp & Tìm kiếm** | `ThuatToan.h` | Khuôn hình hàm `sapXepChon` (**Selection Sort**) và `timKiemTuyenTinh` (**Linear Search**). |
+| **Chương 3 — Danh sách liên kết đơn** | `Node.h`, `DanhSachLienKet.h` | Lớp `DanhSachLienKet<T>` quản lý danh sách tài khoản quản trị (`TaiKhoan`) và danh sách mặt hàng trong mỗi đơn (`MucDonHang`). |
+| **Chương 4 — Hàng đợi (`Queue`)** | `HangDoi.h` | Lớp `HangDoi<T>` hoạt động theo nguyên tắc **FIFO** (`them`, `layDau`, `boDau`) quản lý hàng đợi đơn hàng chờ duyệt. |
+| **Chương 5 — Cây nhị phân tìm kiếm** | `NutCay.h`, `CayNhiPhanTimKiem.h` | Lớp `CayNhiPhanTimKiem<T>` (**BST**) lưu trữ kho hàng theo khóa `Mã hàng` (chèn, tìm kiếm, xóa đủ 3 trường hợp, duyệt `LNR`). |
+
+---
+
+## 📂 Cấu trúc thư mục dự án
+
+```text
+CTDL-Project4-XiTrum/
+├── .vscode/                        # Cấu hình build & debug nhanh trên VS Code (F5 / Ctrl+Shift+B)
+├── DuLieu/                         # Dữ liệu lưu trữ bền vững (hỗ trợ đọc an toàn UTF-8 & BOM)
+│   ├── Admin.txt                   # Danh sách tài khoản nhân viên quản lý
+│   ├── DonHang.txt                 # Danh sách các đơn hàng đang chờ xử lý (FIFO)
+│   └── HangHoa.txt                 # Danh mục hàng hóa và số lượng tồn kho
+├── HDSD/
+│   └── HUONG_DAN_SU_DUNG.md        # Tài liệu hướng dẫn sử dụng & kịch bản demo chi tiết
+├── TaiLieu/
+│   ├── BANG_TU_VIET_TAT.md         # Bảng thống kê từ viết tắt & quy ước Hungarian Notation
+│   ├── README.txt                  # Tóm tắt cấu trúc dạng văn bản thuần
+│   └── QUY TẮC CỦA THẦY/           # Đề bài gốc & tài liệu C++ Coding Standard V2
+├── src/                            # Mã nguồn C++ (mỗi lớp tách riêng .h và .cpp)
+│   ├── CauTrucDuLieu/              # Node, DanhSachLienKet, HangDoi, NutCay, CayNhiPhanTimKiem, ThuatToan
+│   ├── DoiTuong/                   # HangHoa, DonHang, MucDonHang, TaiKhoan, NgayThang
+│   ├── GiaoDien/                   # GiaoDien, CotBang (bảng màu ANSI, khung menu, ẩn mật khẩu *)
+│   ├── NghiepVu/                   # CuaHang (nghiệp vụ & đọc/ghi file), UngDung (vòng lặp điều phối)
+│   └── TienIch/                    # HangSo, KiemTra (kiểm tra ràng buộc), XuLiChuoi
+├── tests/                          # Bộ script PowerShell kiểm thử tự động toàn diện
+├── .gitignore
+├── main.cpp                        # Điểm khởi chạy chương trình
+└── README.md
+```
+
+---
+
+## 🚀 Hướng dẫn biên dịch & Khởi chạy
+
+> [!IMPORTANT]
+> Luôn khởi chạy `main.exe` tại **thư mục gốc của dự án** (`CTDL-Project4-XiTrum`) để chương trình đọc/ghi đúng đường dẫn tương đối `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt` và `DuLieu/Admin.txt`.
+
+### Cách 1: Biên dịch bằng dòng lệnh (`MinGW-w64` / `MSYS2 g++`)
+Mở Terminal (PowerShell / CMD / Git Bash) tại thư mục gốc của dự án và chạy:
+
+```bash
+g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch -Isrc/GiaoDien -Isrc/NghiepVu main.cpp src/DoiTuong/*.cpp src/TienIch/*.cpp src/GiaoDien/*.cpp src/NghiepVu/*.cpp -o main.exe
+./main.exe
+```
+
+### Cách 2: Chạy trực tiếp trên Visual Studio Code
+1. Mở **VS Code**, chọn **File -> Open Folder...** và trỏ vào thư mục `CTDL-Project4-XiTrum`.
+2. Mở tệp `main.cpp` và nhấn **`F5`** (hoặc **`Ctrl + Shift + B`** để chỉ biên dịch).
+3. *(Lưu ý: `.vscode/tasks.json` mặc định trỏ tới `C:\msys64\ucrt64\bin\g++.exe`; nếu trình biên dịch `g++` trên máy bạn nằm ở thư mục khác trong `PATH`, có thể đổi trường `"command"` thành `"g++"`).*
+
+---
+
+## 🔐 Tài khoản đăng nhập mẫu & Định dạng tệp dữ liệu
+
+### Tài khoản quản lý (`DuLieu/Admin.txt`)
+| Tên đăng nhập (`User`) | Mật khẩu (`Password`) |
+| :--- | :--- |
+| `admin` | `admin123` |
+| `user1` | `12345678` |
+
+### Quy ước định dạng lưu trữ
+- **`DuLieu/HangHoa.txt`:** `MaHang|TenHang|NoiSanXuat|MauSac|GiaBan|NgayNhapKho|SoLuong`
+- **`DuLieu/DonHang.txt`:** Dòng đầu `#NEXT|<STT_tiep_theo>`, các dòng sau:  
+  `SoThuTu|TenKhach|DiaChi|SoDienThoai|NgayDat|TongTien|Ma1:SL1:ThanhTien1,Ma2:SL2:ThanhTien2`
+- **`DuLieu/Admin.txt`:** `user|password`
+
+---
+
+## 🧪 Kiểm thử tự động
+
+Dự án đi kèm bộ kịch bản kiểm thử tự động trong thư mục `tests/` (kiểm tra chuẩn code V2, giao diện đăng nhập, phím `ESC`, tính tổng tiền đơn nhiều mặt hàng, xử lý UTF-8/BOM và luồng nghiệp vụ đầu-cuối). Chạy tại thư mục gốc bằng PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\he_thong_toan_dien_test.ps1
+powershell -ExecutionPolicy Bypass -File tests\chuan_code_v2_test.ps1
+```
+
+---
+
+## 📖 Tài liệu tham khảo nội bộ
+
+- 📘 [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
+- 🔤 [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)
