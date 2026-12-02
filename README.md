@@ -114,3 +114,4 @@ powershell -ExecutionPolicy Bypass -File tests\chuan_code_v2_test.ps1
 
 - <img src="https://api.iconify.design/lucide/file-text.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
 - <img src="https://api.iconify.design/lucide/languages.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)
+- <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23f59e0b" width="18" height="18" align="absmiddle" alt="" /> [Chính sách Bảo mật & An toàn dữ liệu (`SECURITY.md`)](SECURITY.md)
