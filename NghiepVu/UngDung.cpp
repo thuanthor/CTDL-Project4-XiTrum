@@ -79,16 +79,16 @@ bool UngDung::chayKhuVucQuanLi()
         {
             case DANG_NHAP_SAI_QUA_3_LAN:
                 GiaoDien::thongBaoLoi("Nhap sai 3 lan. Thoat khoi he thong.");
+                if (GiaoDien::laBanPhimTuongTac())
+                {
+                    GiaoDien::tamDung("Nhan Enter de thoat...");
+                }
                 break;
             case DANG_NHAP_THOAT_ESC:
                 GiaoDien::thongBaoThongTin("Da nhan ESC. Thoat khoi he thong.");
                 break;
             default:
                 break;
-        }
-        if (GiaoDien::laBanPhimTuongTac())
-        {
-            GiaoDien::tamDung("Nhan Enter de thoat...");
         }
         return false;
     }
