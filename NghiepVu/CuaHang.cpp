@@ -461,9 +461,15 @@ void CuaHang::docFileHangHoa()
     }
 
     int iSoDongLoi = 0;
+    bool bLaDongDau = true;
     string strDong = "";
     while (getline(fileDoc, strDong))
     {
+        if (bLaDongDau)
+        {
+            XuLiChuoi::xoaUtf8Bom(strDong);
+            bLaDongDau = false;
+        }
         XuLiChuoi::xoaKyTuCR(strDong);
         if (strDong.empty() || strDong[0] == '#')
         {
@@ -514,9 +520,15 @@ void CuaHang::docFileAdmin()
     }
 
     int iSoDongLoi = 0;
+    bool bLaDongDau = true;
     string strDong = "";
     while (getline(fileDoc, strDong))
     {
+        if (bLaDongDau)
+        {
+            XuLiChuoi::xoaUtf8Bom(strDong);
+            bLaDongDau = false;
+        }
         XuLiChuoi::xoaKyTuCR(strDong);
         if (strDong.empty() || strDong[0] == '#')
         {
@@ -558,9 +570,15 @@ void CuaHang::docFileDonHang()
     int iSoDongLoi = 0;
     int iSoLonNhat = 0;
     int iSoTuTieuDe = 1;
+    bool bLaDongDau = true;
     string strDong = "";
     while (getline(fileDoc, strDong))
     {
+        if (bLaDongDau)
+        {
+            XuLiChuoi::xoaUtf8Bom(strDong);
+            bLaDongDau = false;
+        }
         XuLiChuoi::xoaKyTuCR(strDong);
         if (strDong.empty())
         {

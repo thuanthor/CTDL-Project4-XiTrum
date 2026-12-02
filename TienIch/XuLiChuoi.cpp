@@ -13,6 +13,15 @@ void XuLiChuoi::xoaKyTuCR(string& strChuoi)
     }
 }
 
+void XuLiChuoi::xoaUtf8Bom(string& strChuoi)
+{
+    const string UTF8_BOM = "\xEF\xBB\xBF";
+    if (strChuoi.compare(0, UTF8_BOM.size(), UTF8_BOM) == 0)
+    {
+        strChuoi.erase(0, UTF8_BOM.size());
+    }
+}
+
 string XuLiChuoi::catKhoangTrang(const string& strChuoi)
 {
     size_t iDau = 0;

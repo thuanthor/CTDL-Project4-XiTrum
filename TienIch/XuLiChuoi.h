@@ -14,6 +14,12 @@ public:
     static void xoaKyTuCR(std::string& strChuoi);
 
     /**********************************************************
+     * @Description Xoa 3 byte UTF-8 BOM o dau dong dau tien cua file
+     * @return      void
+     **********************************************************/
+    static void xoaUtf8Bom(std::string& strChuoi);
+
+    /**********************************************************
      * @Description Cat bo khoang trang thua o dau va cuoi chuoi
      * @return      Chuoi da duoc cat khoang trang hai dau
      **********************************************************/
