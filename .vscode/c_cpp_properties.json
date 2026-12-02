@@ -4,11 +4,11 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/CauTrucDuLieu",
-                "${workspaceFolder}/DoiTuong",
-                "${workspaceFolder}/TienIch",
-                "${workspaceFolder}/GiaoDien",
-                "${workspaceFolder}/NghiepVu"
+                "${workspaceFolder}/src/CauTrucDuLieu",
+                "${workspaceFolder}/src/DoiTuong",
+                "${workspaceFolder}/src/TienIch",
+                "${workspaceFolder}/src/GiaoDien",
+                "${workspaceFolder}/src/NghiepVu"
             ],
             "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
             "cStandard": "c11",
