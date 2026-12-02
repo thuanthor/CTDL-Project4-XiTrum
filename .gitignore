@@ -1,0 +1,25 @@
+# Compiled binaries and build artifacts
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+*.d
+
+# Logs, temporary files, and environment secrets
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+
+# Python test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
