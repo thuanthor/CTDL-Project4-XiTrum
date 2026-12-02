@@ -37,10 +37,34 @@ private:
         MENU_HANG_HOA_CAP_NHAT = 3
     };
 
+    /**********************************************************
+     * @Description Hoi nguoi dung chon quay lai menu hay ket thuc chuong trinh
+     * @return      true neu tiep tuc, false neu ket thuc
+     **********************************************************/
     bool hoiTiepTucSauChucNang() const;
+
+    /**********************************************************
+     * @Description Dieu phoi dang nhap va vong lap menu khu vuc quan li
+     * @return      true neu dang xuat ve menu chinh, false neu thoat chuong trinh
+     **********************************************************/
     bool chayKhuVucQuanLi();
+
+    /**********************************************************
+     * @Description Dieu phoi vong lap menu con quan li hang hoa (them/xoa/sua)
+     * @return      true neu quay lai menu quan li, false neu thoat chuong trinh
+     **********************************************************/
     bool chayMenuHangHoa();
+
+    /**********************************************************
+     * @Description Doc va chuyen doi lua chon so (0..9) tu ban phim
+     * @return      So nguyen 0..9 neu hop le, -1 neu khong hop le
+     **********************************************************/
     int docLuaChon() const;
+
+    /**********************************************************
+     * @Description Thong bao lua chon menu khong hop le va tam dung cho xem
+     * @return      void
+     **********************************************************/
     void baoLuaChonSai() const;
 
     CuaHang _objCuaHang;

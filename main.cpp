@@ -3,6 +3,10 @@
 
 #include "UngDung.h"
 
+/**********************************************************
+ * @Description Diem bat dau chuong trinh quan li ban hang online
+ * @return      0 khi chuong trinh ket thuc binh thuong
+ **********************************************************/
 int main()
 {
     UngDung objUngDung;

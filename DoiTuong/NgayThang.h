@@ -6,11 +6,34 @@
 class NgayThang
 {
 public:
+    /**********************************************************
+     * @Description Khoi tao ngay thang mac dinh (01/01/2000)
+     * @return      Khong (constructor)
+     **********************************************************/
     NgayThang();
+
+    /**********************************************************
+     * @Description Khoi tao ngay thang voi ngay, thang, nam cho truoc
+     * @return      Khong (constructor)
+     **********************************************************/
     NgayThang(const int iNgay, const int iThang, const int iNam);
 
+    /**********************************************************
+     * @Description Lay gia tri ngay trong thang (1..31)
+     * @return      So nguyen la ngay
+     **********************************************************/
     int layNgay() const;
+
+    /**********************************************************
+     * @Description Lay gia tri thang trong nam (1..12)
+     * @return      So nguyen la thang
+     **********************************************************/
     int layThang() const;
+
+    /**********************************************************
+     * @Description Lay gia tri nam (4 chu so)
+     * @return      So nguyen la nam
+     **********************************************************/
     int layNam() const;
 
     /**********************************************************
@@ -21,7 +44,7 @@ public:
 
     /**********************************************************
      * @Description Tra ve so ngay toi da trong thang cua nam tuong ung
-     * @return      So ngay trong thang (28..31)
+     * @return      So ngay trong thang (28..31) hoac 0 neu thang sai
      **********************************************************/
     static int soNgayTrongThang(const int iThang, const int iNam);
 

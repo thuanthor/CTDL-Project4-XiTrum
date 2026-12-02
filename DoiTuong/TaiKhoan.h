@@ -6,9 +6,22 @@
 class TaiKhoan
 {
 public:
+    /**********************************************************
+     * @Description Khoi tao tai khoan quan li rong
+     * @return      Khong (constructor)
+     **********************************************************/
     TaiKhoan();
+
+    /**********************************************************
+     * @Description Khoi tao tai khoan voi ten dang nhap va mat khau
+     * @return      Khong (constructor)
+     **********************************************************/
     TaiKhoan(const std::string& strUser, const std::string& strMatKhau);
 
+    /**********************************************************
+     * @Description Lay ten dang nhap cua tai khoan
+     * @return      Tham chieu hang den chuoi user
+     **********************************************************/
     const std::string& layUser() const;
 
     /**********************************************************

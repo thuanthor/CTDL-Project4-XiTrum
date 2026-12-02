@@ -10,17 +10,60 @@
 class DonHang
 {
 public:
+    /**********************************************************
+     * @Description Khoi tao don hang mac dinh (STT va tong tien = 0)
+     * @return      Khong (constructor)
+     **********************************************************/
     DonHang();
+
+    /**********************************************************
+     * @Description Khoi tao don hang voi thong tin khach hang va ngay dat
+     * @return      Khong (constructor)
+     **********************************************************/
     DonHang(const int iSoThuTu, const std::string& strTenKhach,
             const std::string& strDiaChi, const std::string& strSoDienThoai,
             const NgayThang& objNgayDat);
 
+    /**********************************************************
+     * @Description Lay so thu tu cua don hang
+     * @return      So thu tu don hang
+     **********************************************************/
     int laySoThuTu() const;
+
+    /**********************************************************
+     * @Description Lay ten khach hang dat don
+     * @return      Tham chieu hang den chuoi ten khach hang
+     **********************************************************/
     const std::string& layTenKhach() const;
+
+    /**********************************************************
+     * @Description Lay dia chi giao hang cua khach
+     * @return      Tham chieu hang den chuoi dia chi
+     **********************************************************/
     const std::string& layDiaChi() const;
+
+    /**********************************************************
+     * @Description Lay so dien thoai khach hang
+     * @return      Tham chieu hang den chuoi so dien thoai
+     **********************************************************/
     const std::string& laySoDienThoai() const;
+
+    /**********************************************************
+     * @Description Lay ngay dat don hang
+     * @return      Tham chieu hang den doi tuong NgayThang
+     **********************************************************/
     const NgayThang& layNgayDat() const;
+
+    /**********************************************************
+     * @Description Lay tong so tien cua ca don hang (VND)
+     * @return      Tong tien dang long long
+     **********************************************************/
     long long layTongTien() const;
+
+    /**********************************************************
+     * @Description Lay danh sach cac muc hang hoa trong don
+     * @return      Tham chieu hang den DanhSachLienKet<MucDonHang>
+     **********************************************************/
     const DanhSachLienKet<MucDonHang>& layCacMuc() const;
 
     /**********************************************************

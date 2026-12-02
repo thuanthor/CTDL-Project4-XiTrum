@@ -8,15 +8,27 @@ template <class DataType>
 class HangDoi
 {
 public:
+    /**********************************************************
+     * @Description Khoi tao hang doi FIFO rong
+     * @return      Khong (constructor)
+     **********************************************************/
     HangDoi() : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
     }
 
+    /**********************************************************
+     * @Description Khoi tao sao chep sau tu hang doi khac
+     * @return      Khong (copy constructor)
+     **********************************************************/
     HangDoi(const HangDoi<DataType>& hdKhac) : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
         this->saoChep(hdKhac);
     }
 
+    /**********************************************************
+     * @Description Toan tu gan sao chep sau tu hang doi khac
+     * @return      Tham chieu den hang doi hien tai
+     **********************************************************/
     HangDoi<DataType>& operator=(const HangDoi<DataType>& hdKhac)
     {
         if (this != &hdKhac)
@@ -27,6 +39,10 @@ public:
         return *this;
     }
 
+    /**********************************************************
+     * @Description Huy hang doi va giai phong toan bo cac nut
+     * @return      Khong (destructor)
+     **********************************************************/
     ~HangDoi()
     {
         this->xoaTatCa();
@@ -82,21 +98,37 @@ public:
         --this->_iSoPhanTu;
     }
 
+    /**********************************************************
+     * @Description Lay con tro hang nut dau de duyet cac phan tu cho
+     * @return      Con tro const Node<DataType>* hoac NULL
+     **********************************************************/
     const Node<DataType>* layNutDau() const
     {
         return this->_pDau;
     }
 
+    /**********************************************************
+     * @Description Lay so luong phan tu dang co trong hang doi
+     * @return      So nguyen la kich thuoc hang doi
+     **********************************************************/
     int kichThuoc() const
     {
         return this->_iSoPhanTu;
     }
 
+    /**********************************************************
+     * @Description Kiem tra hang doi co dang rong khong
+     * @return      true neu rong, false neu con phan tu
+     **********************************************************/
     bool laRong() const
     {
         return (this->_iSoPhanTu == 0);
     }
 
+    /**********************************************************
+     * @Description Loai bo va giai phong toan bo phan tu trong hang doi
+     * @return      void
+     **********************************************************/
     void xoaTatCa()
     {
         while (!this->laRong())
@@ -106,6 +138,10 @@ public:
     }
 
 private:
+    /**********************************************************
+     * @Description Sao chep tuan tu tat ca phan tu tu hang doi khac
+     * @return      void
+     **********************************************************/
     void saoChep(const HangDoi<DataType>& hdKhac)
     {
         const Node<DataType>* pChay = hdKhac._pDau;

@@ -8,16 +8,28 @@ template <class DataType>
 class DanhSachLienKet
 {
 public:
+    /**********************************************************
+     * @Description Khoi tao danh sach lien ket don rong
+     * @return      Khong (constructor)
+     **********************************************************/
     DanhSachLienKet() : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
     }
 
+    /**********************************************************
+     * @Description Khoi tao sao chep sau tu danh sach lien ket khac
+     * @return      Khong (copy constructor)
+     **********************************************************/
     DanhSachLienKet(const DanhSachLienKet<DataType>& dsKhac)
         : _pDau(NULL), _pCuoi(NULL), _iSoPhanTu(0)
     {
         this->saoChep(dsKhac);
     }
 
+    /**********************************************************
+     * @Description Toan tu gan sao chep sau tu danh sach khac
+     * @return      Tham chieu den danh sach hien tai
+     **********************************************************/
     DanhSachLienKet<DataType>& operator=(const DanhSachLienKet<DataType>& dsKhac)
     {
         if (this != &dsKhac)
@@ -28,6 +40,10 @@ public:
         return *this;
     }
 
+    /**********************************************************
+     * @Description Huy danh sach va giai phong toan bo bo nho dong
+     * @return      Khong (destructor)
+     **********************************************************/
     ~DanhSachLienKet()
     {
         this->xoaTatCa();
@@ -53,21 +69,37 @@ public:
         ++this->_iSoPhanTu;
     }
 
+    /**********************************************************
+     * @Description Lay con tro nut dau tien cua danh sach
+     * @return      Con tro Node<DataType>* hoac NULL neu rong
+     **********************************************************/
     Node<DataType>* layDau()
     {
         return this->_pDau;
     }
 
+    /**********************************************************
+     * @Description Lay con tro hang nut dau tien cua danh sach
+     * @return      Con tro hang const Node<DataType>* hoac NULL
+     **********************************************************/
     const Node<DataType>* layDau() const
     {
         return this->_pDau;
     }
 
+    /**********************************************************
+     * @Description Lay so luong phan tu hien co trong danh sach
+     * @return      So nguyen la kich thuoc danh sach
+     **********************************************************/
     int kichThuoc() const
     {
         return this->_iSoPhanTu;
     }
 
+    /**********************************************************
+     * @Description Kiem tra danh sach lien ket co dang rong khong
+     * @return      true neu rong, false neu co phan tu
+     **********************************************************/
     bool laRong() const
     {
         return (this->_iSoPhanTu == 0);
@@ -90,6 +122,10 @@ public:
     }
 
 private:
+    /**********************************************************
+     * @Description Sao chep tuan tu tat ca phan tu tu danh sach khac
+     * @return      void
+     **********************************************************/
     void saoChep(const DanhSachLienKet<DataType>& dsKhac)
     {
         const Node<DataType>* pChay = dsKhac._pDau;
