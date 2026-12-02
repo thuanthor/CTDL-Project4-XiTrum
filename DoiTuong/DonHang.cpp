@@ -135,6 +135,12 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
         return false;
     }
 
+    long long lTongTienFile = 0;
+    if (!KiemTra::soNguyen(vecPhan[5], "Tong tien", 0, THANH_TIEN_TOI_DA, lTongTienFile, strLoi))
+    {
+        return false;
+    }
+
     DonHang donMoi(static_cast<int>(lSoThuTu), strTen, strDiaChi, strSdt, ngayDat);
     vector<string> vecMuc = XuLiChuoi::tachChuoi(vecPhan[6], ',');
     if (vecMuc.empty())
@@ -150,7 +156,7 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
             return false;
         }
         string strMa = "";
-        if (!KiemTra::maHang(vecTruong[0], strMa, strLoi))
+        if (!KiemTra::maHang(vecTruong[0], strMa, strLoi) || donMoi.coMaHang(strMa))
         {
             return false;
         }
@@ -165,6 +171,10 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
             return false;
         }
         donMoi.themMuc(MucDonHang(strMa, static_cast<int>(lSoLuong), lThanhTien));
+    }
+    if (lTongTienFile != donMoi.layTongTien())
+    {
+        return false;
     }
     ketQua = donMoi;
     return true;
