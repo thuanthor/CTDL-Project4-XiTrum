@@ -1,4 +1,4 @@
-# 🛒 Chương Trình Quản Lý Bán Hàng Online — Làng Xì Trum Shop (`PRO_CTDL_4`)
+# <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt="" /> Chương Trình Quản Lý Bán Hàng Online — Làng Xì Trum Shop (`PRO_CTDL_4`)
 
 ![Language](https://img.shields.io/badge/C%2B%2B-11-00599C?logo=cplusplus&logoColor=white)
 ![Paradigm](https://img.shields.io/badge/Architecture-OOP%20%2B%20Template-2ea44f)
@@ -9,7 +9,7 @@
 
 ---
 
-## ✨ Tính năng & Điểm nổi bật
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23f59e0b" width="22" height="22" align="absmiddle" alt="" /> Tính năng & Điểm nổi bật
 
 ### 1. Phân hệ Khách hàng
 - **Hiển thị danh sách hàng hóa:** Duyệt trung thứ tự (`LNR`) trên cây nhị phân tìm kiếm (**BST**) để in bảng sản phẩm theo mã hàng tăng dần, tự động đánh dấu nổi bật mặt hàng **hết hàng (`Số lượng = 0`)** và hỗ trợ sắp xếp đa tiêu chí (giá tăng/giảm, tên `A -> Z`) bằng **Selection Sort**.
@@ -23,7 +23,7 @@
 
 ---
 
-## 🧠 Cấu trúc dữ liệu & Giải thuật áp dụng
+## <img src="https://api.iconify.design/lucide/network.svg?color=%238b5cf6" width="22" height="22" align="absmiddle" alt="" /> Cấu trúc dữ liệu & Giải thuật áp dụng
 
 | Nội dung học phần | Tệp cài đặt (`src/CauTrucDuLieu/`) | Ứng dụng trong hệ thống |
 | :--- | :--- | :--- |
@@ -34,7 +34,7 @@
 
 ---
 
-## 📂 Cấu trúc thư mục dự án
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%2310b981" width="22" height="22" align="absmiddle" alt="" /> Cấu trúc thư mục dự án
 
 ```text
 CTDL-Project4-XiTrum/
@@ -63,7 +63,7 @@ CTDL-Project4-XiTrum/
 
 ---
 
-## 🚀 Hướng dẫn biên dịch & Khởi chạy
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%23ef4444" width="22" height="22" align="absmiddle" alt="" /> Hướng dẫn biên dịch & Khởi chạy
 
 > [!IMPORTANT]
 > Luôn khởi chạy `main.exe` tại **thư mục gốc của dự án** (`CTDL-Project4-XiTrum`) để chương trình đọc/ghi đúng đường dẫn tương đối `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt` và `DuLieu/Admin.txt`.
@@ -83,7 +83,7 @@ g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch
 
 ---
 
-## 🔐 Tài khoản đăng nhập mẫu & Định dạng tệp dữ liệu
+## <img src="https://api.iconify.design/lucide/key-round.svg?color=%23f59e0b" width="22" height="22" align="absmiddle" alt="" /> Tài khoản đăng nhập mẫu & Định dạng tệp dữ liệu
 
 ### Tài khoản quản lý (`DuLieu/Admin.txt`)
 | Tên đăng nhập (`User`) | Mật khẩu (`Password`) |
@@ -99,7 +99,7 @@ g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch
 
 ---
 
-## 🧪 Kiểm thử tự động
+## <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%2306b6d4" width="22" height="22" align="absmiddle" alt="" /> Kiểm thử tự động
 
 Dự án đi kèm bộ kịch bản kiểm thử tự động trong thư mục `tests/` (kiểm tra chuẩn code V2, giao diện đăng nhập, phím `ESC`, tính tổng tiền đơn nhiều mặt hàng, xử lý UTF-8/BOM và luồng nghiệp vụ đầu-cuối). Chạy tại thư mục gốc bằng PowerShell:
 
@@ -110,7 +110,7 @@ powershell -ExecutionPolicy Bypass -File tests\chuan_code_v2_test.ps1
 
 ---
 
-## 📖 Tài liệu tham khảo nội bộ
+## <img src="https://api.iconify.design/lucide/book-open.svg?color=%233b82f6" width="22" height="22" align="absmiddle" alt="" /> Tài liệu tham khảo nội bộ
 
-- 📘 [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
-- 🔤 [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)
+- <img src="https://api.iconify.design/lucide/file-text.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
+- <img src="https://api.iconify.design/lucide/languages.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)

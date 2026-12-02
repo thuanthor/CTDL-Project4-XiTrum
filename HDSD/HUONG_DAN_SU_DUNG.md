@@ -1,4 +1,4 @@
-# 🛒 HƯỚNG DẪN SỬ DỤNG CHƯƠNG TRÌNH QUẢN LÍ BÁN HÀNG ONLINE (PRO_CTDL_4)
+# <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt="" /> HƯỚNG DẪN SỬ DỤNG CHƯƠNG TRÌNH QUẢN LÍ BÁN HÀNG ONLINE (PRO_CTDL_4)
 
 > **Dự án:** Chương trình Quản lí Bán hàng Online — **Làng Xì Trum Shop**  
 > **Mã đề tài:** `PRO_CTDL_4` (Môn Cấu trúc dữ liệu)  
@@ -6,7 +6,7 @@
 
 ---
 
-## 📑 MỤC LỤC
+## <img src="https://api.iconify.design/lucide/list-tree.svg?color=%23f59e0b" width="22" height="22" align="absmiddle" alt="" /> MỤC LỤC
 1. [Giới thiệu tổng quan](#1-giới-thiệu-tổng-quan)
 2. [Kiến trúc mã nguồn & Cấu trúc dữ liệu](#2-kiến-trúc-mã-nguồn--cấu-trúc-dữ-liệu)
 3. [Hướng dẫn biên dịch và khởi chạy](#3-hướng-dẫn-biên-dịch-và-khởi-chạy)
@@ -148,7 +148,7 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 
 ---
 
-### 🔹 Chức năng `[1]`: Hiển thị thông tin hàng hóa & Sắp xếp
+### <img src="https://api.iconify.design/lucide/table.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> Chức năng `[1]`: Hiển thị thông tin hàng hóa & Sắp xếp
 1. Chương trình hiển thị bảng toàn bộ sản phẩm (mặc định sắp xếp theo **Mã hàng tăng dần** thông qua phép duyệt trung thứ tự `LNR` trên cây **BST**).
 2. Những mặt hàng có `Số lượng = 0` sẽ được tô **màu đỏ** và hiển thị trạng thái **`Het hang`**.
 3. Ngay bên dưới bảng, bạn có thể chọn chế độ sắp xếp bằng thuật toán **Selection Sort**:
@@ -160,14 +160,14 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 
 ---
 
-### 🔹 Chức năng `[2]`: Tìm kiếm thông tin hàng hóa
+### <img src="https://api.iconify.design/lucide/search.svg?color=%2306b6d4" width="18" height="18" align="absmiddle" alt="" /> Chức năng `[2]`: Tìm kiếm thông tin hàng hóa
 1. Nhập từ khóa **Tên hàng hóa** cần tìm (ví dụ: `ao`, `giay`, `balo` — không phân biệt chữ hoa hay chữ thường).
 2. Chương trình sử dụng thuật toán **Linear Search (Tìm kiếm tuyến tính)** để lọc tất cả mặt hàng có tên chứa từ khóa và in bảng chi tiết.
 3. Nếu để trống hoặc không tìm thấy, hệ thống báo lỗi rõ ràng.
 
 ---
 
-### 🔹 Chức năng `[3]`: Đặt hàng Online
+### <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> Chức năng `[3]`: Đặt hàng Online
 1. Chương trình hiển thị bảng hàng hóa hiện có để khách hàng tra cứu mã.
 2. Nhập lần lượt thông tin khách hàng:
    * **Tên khách hàng:** Chỉ gồm chữ cái (hỗ trợ tiếng Việt có dấu UTF-8) và khoảng trắng (tối thiểu 2 kí tự UTF-8, không chứa chữ số hay kí tự đặc biệt).
@@ -185,7 +185,7 @@ Khi khởi động, chương trình tự động nạp dữ liệu từ 3 file `
 
 ---
 
-### 🔹 Chức năng `[4]`: Quản lí (Dành cho Nhân viên)
+### <img src="https://api.iconify.design/lucide/user-cog.svg?color=%23f59e0b" width="18" height="18" align="absmiddle" alt="" /> Chức năng `[4]`: Quản lí (Dành cho Nhân viên)
 
 #### Bước 1: Đăng nhập hệ thống
 * Màn hình hiển thị khung `DANG NHAP HE THONG` (viền `*` & tiêu đề màu vàng, nhãn `User:` / `Password:` màu xanh lá theo mẫu đề bài):

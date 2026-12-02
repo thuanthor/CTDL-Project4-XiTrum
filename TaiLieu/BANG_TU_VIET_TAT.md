@@ -1,10 +1,10 @@
-# Bảng Thống Kê Các Từ Viết Tắt & Quy Ước Tiền Tố Hungarian (`PRO_CTDL_4`)
+# <img src="https://api.iconify.design/lucide/languages.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt="" /> Bảng Thống Kê Các Từ Viết Tắt & Quy Ước Tiền Tố Hungarian (`PRO_CTDL_4`)
 
 Tài liệu này thống kê đầy đủ các từ viết tắt và tiền tố kiểu dữ liệu (Hungarian Notation) được sử dụng trong mã nguồn và giao diện của dự án **CTDL-Project4-XiTrum**, tuân thủ mục **II.2.3** và **II.3.4** của `C++ coding standard_V2.pdf`.
 
 ---
 
-## 1. Bảng từ viết tắt nghiệp vụ, giao diện và kỹ thuật
+## <img src="https://api.iconify.design/lucide/book-open.svg?color=%2310b981" width="22" height="22" align="absmiddle" alt="" /> 1. Bảng từ viết tắt nghiệp vụ, giao diện và kỹ thuật
 
 | Từ viết tắt | Tên đầy đủ | Ý nghĩa / Ngữ cảnh sử dụng |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ Tài liệu này thống kê đầy đủ các từ viết tắt và tiền tố
 
 ---
 
-## 2. Bảng quy ước tiền tố Hungarian Notation trong mã nguồn C++
+## <img src="https://api.iconify.design/lucide/code-2.svg?color=%238b5cf6" width="22" height="22" align="absmiddle" alt="" /> 2. Bảng quy ước tiền tố Hungarian Notation trong mã nguồn C++
 
 | Tiền tố | Kiểu dữ liệu / Phạm vi | Ví dụ trong dự án |
 | :--- | :--- | :--- |
