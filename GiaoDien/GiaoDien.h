@@ -69,6 +69,40 @@ public:
                              std::string& strKetQua, const MauSac eMauNhan = XANH_LA);
 
 private:
+    enum ViTriVien
+    {
+        VIEN_TREN = 0,
+        VIEN_GIUA = 1,
+        VIEN_DUOI = 2
+    };
+
+    enum KyTuKhung
+    {
+        KHUNG_GOC_TREN_TRAI = 0,
+        KHUNG_GOC_TREN_PHAI = 1,
+        KHUNG_GOC_DUOI_TRAI = 2,
+        KHUNG_GOC_DUOI_PHAI = 3,
+        KHUNG_NGANG = 4,
+        KHUNG_DOC = 5,
+        KHUNG_NOI_TRAI = 6,
+        KHUNG_NOI_PHAI = 7
+    };
+
+    enum KyTuBang
+    {
+        BANG_GOC_TREN_TRAI = 0,
+        BANG_NOI_TREN = 1,
+        BANG_GOC_TREN_PHAI = 2,
+        BANG_NOI_TRAI = 3,
+        BANG_NOI_GIUA = 4,
+        BANG_NOI_PHAI = 5,
+        BANG_GOC_DUOI_TRAI = 6,
+        BANG_NOI_DUOI = 7,
+        BANG_GOC_DUOI_PHAI = 8,
+        BANG_NGANG = 9,
+        BANG_DOC = 10
+    };
+
     static bool& mauHoatDong();
     static int maAnsi(const MauSac eMau);
     static bool dungKhungUnicode();
@@ -77,14 +111,14 @@ private:
     static int doRongHienThi(const std::string& strChuoi);
     static std::string canGiua(const std::string& strChuoi, const int iRong);
     static std::string vuaO(const std::string& strChuoi, const int iRong, const bool bCanPhai);
-    static std::string kyTuKhung(const int iLoai);
-    static std::string kyTuBang(const int iLoai);
-    static void inVien(const int iViTri, const int iRong, const MauSac eMau);
+    static std::string kyTuKhung(const KyTuKhung eLoai);
+    static std::string kyTuBang(const KyTuBang eLoai);
+    static void inVien(const ViTriVien eViTri, const int iRong, const MauSac eMau);
     static void inDongKhung(const std::string& strNoiDung, const int iRong,
                             const MauSac eMauKhung, const MauSac eMauChu, const bool bGiua);
     static void inMucMenu(const std::string& strSo, const std::string& strChu,
                           const int iRong, const MauSac eMauSo, const MauSac eMauChu);
-    static void inVienBang(const std::vector<CotBang>& vecCot, const int iViTri);
+    static void inVienBang(const std::vector<CotBang>& vecCot, const ViTriVien eViTri);
     static void inHuyHieu(const std::string& strNhan, const MauSac eMauChuNhan,
                           const MauSac eNenNhan, const std::string& strNoiDung,
                           const MauSac eMauNoiDung);

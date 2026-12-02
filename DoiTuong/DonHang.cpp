@@ -106,43 +106,45 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
 
     string strLoi = "";
     long long lSoThuTu = 0;
-    if (!KiemTra::soNguyen(vecPhan[0], "So thu tu", 1, SO_THU_TU_DON_TOI_DA, lSoThuTu, strLoi))
+    if (!KiemTra::soNguyen(vecPhan[TRUONG_DH_STT], "So thu tu", SO_THU_TU_DON_TOI_THIEU,
+                           SO_THU_TU_DON_TOI_DA, lSoThuTu, strLoi))
     {
         return false;
     }
 
     string strTen = "";
-    if (!KiemTra::tenKhachHang(vecPhan[1], strTen, strLoi))
+    if (!KiemTra::tenKhachHang(vecPhan[TRUONG_DH_TEN], strTen, strLoi))
     {
         return false;
     }
 
     string strDiaChi = "";
-    if (!KiemTra::chuoiKhongRong(vecPhan[2], "Dia chi", strDiaChi, strLoi))
+    if (!KiemTra::chuoiKhongRong(vecPhan[TRUONG_DH_DIA_CHI], "Dia chi", strDiaChi, strLoi))
     {
         return false;
     }
 
     string strSdt = "";
-    if (!KiemTra::soDienThoai(vecPhan[3], strSdt, strLoi))
+    if (!KiemTra::soDienThoai(vecPhan[TRUONG_DH_SDT], strSdt, strLoi))
     {
         return false;
     }
 
     NgayThang ngayDat;
-    if (!NgayThang::taoTuChuoi(vecPhan[4], ngayDat))
+    if (!NgayThang::taoTuChuoi(vecPhan[TRUONG_DH_NGAY], ngayDat))
     {
         return false;
     }
 
     long long lTongTienFile = 0;
-    if (!KiemTra::soNguyen(vecPhan[5], "Tong tien", 0, THANH_TIEN_TOI_DA, lTongTienFile, strLoi))
+    if (!KiemTra::soNguyen(vecPhan[TRUONG_DH_TONG_TIEN], "Tong tien", THANH_TIEN_TOI_THIEU,
+                           THANH_TIEN_TOI_DA, lTongTienFile, strLoi))
     {
         return false;
     }
 
     DonHang donMoi(static_cast<int>(lSoThuTu), strTen, strDiaChi, strSdt, ngayDat);
-    vector<string> vecMuc = XuLiChuoi::tachChuoi(vecPhan[6], ',');
+    vector<string> vecMuc = XuLiChuoi::tachChuoi(vecPhan[TRUONG_DH_CAC_MUC], ',');
     if (vecMuc.empty())
     {
         return false;
@@ -156,17 +158,19 @@ bool DonHang::taoTuChuoi(const string& strDong, DonHang& ketQua)
             return false;
         }
         string strMa = "";
-        if (!KiemTra::maHang(vecTruong[0], strMa, strLoi) || donMoi.coMaHang(strMa))
+        if (!KiemTra::maHang(vecTruong[TRUONG_MUC_MA], strMa, strLoi) || donMoi.coMaHang(strMa))
         {
             return false;
         }
         long long lSoLuong = 0;
-        if (!KiemTra::soNguyen(vecTruong[1], "So luong", 1, SO_LUONG_TOI_DA, lSoLuong, strLoi))
+        if (!KiemTra::soNguyen(vecTruong[TRUONG_MUC_SO_LUONG], "So luong", SO_LUONG_DAT_TOI_THIEU,
+                               SO_LUONG_TOI_DA, lSoLuong, strLoi))
         {
             return false;
         }
         long long lThanhTien = 0;
-        if (!KiemTra::soNguyen(vecTruong[2], "Thanh tien", 0, THANH_TIEN_TOI_DA, lThanhTien, strLoi))
+        if (!KiemTra::soNguyen(vecTruong[TRUONG_MUC_THANH_TIEN], "Thanh tien", THANH_TIEN_TOI_THIEU,
+                               THANH_TIEN_TOI_DA, lThanhTien, strLoi))
         {
             return false;
         }

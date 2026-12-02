@@ -15,7 +15,7 @@ using namespace std;
 
 CuaHang::CuaHang()
     : _strFileHangHoa("DuLieu/HangHoa.txt"), _strFileDonHang("DuLieu/DonHang.txt"),
-      _strFileAdmin("DuLieu/Admin.txt"), _iSoDonTiepTheo(1)
+      _strFileAdmin("DuLieu/Admin.txt"), _iSoDonTiepTheo(SO_DON_BAT_DAU)
 {
 }
 
@@ -42,6 +42,12 @@ void CuaHang::hienThiHangHoa() const
                          "  (Dang hien thi theo Ma hang tang dan - duyet LNR cay BST)",
                      GiaoDien::XANH_NGOC);
 
+    const string CHON_SAP_XEP_QUAY_LAI = "0";
+    const string CHON_SAP_XEP_GIA_TANG = "1";
+    const string CHON_SAP_XEP_GIA_GIAM = "2";
+    const string CHON_SAP_XEP_TEN = "3";
+    const string CHON_SAP_XEP_MA = "4";
+
     while (!GiaoDien::hetDuLieuVao())
     {
         GiaoDien::inDong(
@@ -49,25 +55,26 @@ void CuaHang::hienThiHangHoa() const
             "[3] Ten A-Z  |  [4] Ma hang (BST)  |  [0] Quay lai",
             GiaoDien::VANG);
         string strChon = XuLiChuoi::catKhoangTrang(GiaoDien::nhapDong("  >> Chon (0-4): "));
-        if (strChon == "0" || GiaoDien::hetDuLieuVao())
+        if (strChon == CHON_SAP_XEP_QUAY_LAI || GiaoDien::hetDuLieuVao())
         {
             return;
         }
-        if (strChon == "1" || strChon == "2" || strChon == "3" || strChon == "4")
+        if (strChon == CHON_SAP_XEP_GIA_TANG || strChon == CHON_SAP_XEP_GIA_GIAM ||
+            strChon == CHON_SAP_XEP_TEN || strChon == CHON_SAP_XEP_MA)
         {
             this->_cayHangHoa.layDanhSachLNR(vecDanhSach);
             string strMoTa = "Ma hang tang dan (duyet LNR cay BST)";
-            if (strChon == "1")
+            if (strChon == CHON_SAP_XEP_GIA_TANG)
             {
                 ThuatToan::sapXepChon(vecDanhSach, &HangHoa::dungTruocTheoGiaTang);
                 strMoTa = "Gia ban tang dan (Selection Sort)";
             }
-            else if (strChon == "2")
+            else if (strChon == CHON_SAP_XEP_GIA_GIAM)
             {
                 ThuatToan::sapXepChon(vecDanhSach, &HangHoa::dungTruocTheoGiaGiam);
                 strMoTa = "Gia ban giam dan (Selection Sort)";
             }
-            else if (strChon == "3")
+            else if (strChon == CHON_SAP_XEP_TEN)
             {
                 ThuatToan::sapXepChon(vecDanhSach, &HangHoa::dungTruocTheoTen);
                 strMoTa = "Ten hang A -> Z (Selection Sort)";
@@ -330,7 +337,7 @@ void CuaHang::themHangHoa()
 
     long long lSoLuong = 0;
     if (!KiemTra::soNguyen(GiaoDien::nhapDong("  So luong                : "),
-                           "So luong", 1, SO_LUONG_TOI_DA, lSoLuong, strLoi))
+                           "So luong", SO_LUONG_DAT_TOI_THIEU, SO_LUONG_TOI_DA, lSoLuong, strLoi))
     {
         CuaHang::baoLoiVaHuy(strLoi);
         return;
@@ -429,7 +436,8 @@ void CuaHang::capNhatSoLuong()
 
     long long lSoLuongMoi = 0;
     if (!KiemTra::soNguyen(GiaoDien::nhapDong("  Nhap so luong moi: "),
-                           "So luong moi", 0, SO_LUONG_TOI_DA, lSoLuongMoi, strLoi))
+                           "So luong moi", SO_LUONG_TON_TOI_THIEU, SO_LUONG_TOI_DA,
+                           lSoLuongMoi, strLoi))
     {
         CuaHang::baoLoiVaHuy(strLoi);
         return;
@@ -569,7 +577,7 @@ void CuaHang::docFileDonHang()
 
     int iSoDongLoi = 0;
     int iSoLonNhat = 0;
-    int iSoTuTieuDe = 1;
+    int iSoTuTieuDe = SO_DON_BAT_DAU;
     bool bLaDongDau = true;
     string strDong = "";
     while (getline(fileDoc, strDong))
@@ -690,7 +698,7 @@ bool CuaHang::nhapMotMucDonHang(DonHang& donHang) const
 
     long long lSoLuong = 0;
     if (!KiemTra::soNguyen(GiaoDien::nhapDong("  So luong dat       : "),
-                           "So luong dat", 1, iConLai, lSoLuong, strLoi))
+                           "So luong dat", SO_LUONG_DAT_TOI_THIEU, iConLai, lSoLuong, strLoi))
     {
         CuaHang::baoLoiVaHuy(strLoi);
         return false;
@@ -728,7 +736,7 @@ void CuaHang::inBangDonCho() const
         vecDong.push_back(don.layNgayDat().chuyenThanhChuoi());
         vecDong.push_back(XuLiChuoi::dinhDangTien(don.layTongTien()));
         vecBang.push_back(vecDong);
-        vecMau.push_back(vecBang.size() == 1 ? GiaoDien::VANG : GiaoDien::MAC_DINH);
+        vecMau.push_back(vecBang.size() == CHI_SO_DON_DAU_TIEN ? GiaoDien::VANG : GiaoDien::MAC_DINH);
         pChay = pChay->layTiep();
     }
     GiaoDien::inBang(vecCot, vecBang, vecMau);

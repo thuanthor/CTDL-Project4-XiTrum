@@ -94,43 +94,44 @@ bool HangHoa::taoTuChuoi(const string& strDong, HangHoa& ketQua)
 
     string strLoi = "";
     string strMa = "";
-    if (!KiemTra::maHang(vecPhan[0], strMa, strLoi))
+    if (!KiemTra::maHang(vecPhan[TRUONG_HH_MA], strMa, strLoi))
     {
         return false;
     }
 
     string strTen = "";
-    if (!KiemTra::chuoiKhongRong(vecPhan[1], "Ten hang", strTen, strLoi))
+    if (!KiemTra::chuoiKhongRong(vecPhan[TRUONG_HH_TEN], "Ten hang", strTen, strLoi))
     {
         return false;
     }
 
     string strNoi = "";
-    if (!KiemTra::chuoiKhongCoSo(vecPhan[2], "Noi san xuat", strNoi, strLoi))
+    if (!KiemTra::chuoiKhongCoSo(vecPhan[TRUONG_HH_NOI_SX], "Noi san xuat", strNoi, strLoi))
     {
         return false;
     }
 
     string strMau = "";
-    if (!KiemTra::chuoiKhongCoSo(vecPhan[3], "Mau sac", strMau, strLoi))
+    if (!KiemTra::chuoiKhongCoSo(vecPhan[TRUONG_HH_MAU], "Mau sac", strMau, strLoi))
     {
         return false;
     }
 
     long long lGia = 0;
-    if (!KiemTra::giaBan(vecPhan[4], lGia, strLoi))
+    if (!KiemTra::giaBan(vecPhan[TRUONG_HH_GIA], lGia, strLoi))
     {
         return false;
     }
 
     NgayThang ngayNhap;
-    if (!KiemTra::ngayNhapKho(vecPhan[5], ngayNhap, strLoi))
+    if (!KiemTra::ngayNhapKho(vecPhan[TRUONG_HH_NGAY], ngayNhap, strLoi))
     {
         return false;
     }
 
     long long lSoLuong = 0;
-    if (!KiemTra::soNguyen(vecPhan[6], "So luong", 0, SO_LUONG_TOI_DA, lSoLuong, strLoi))
+    if (!KiemTra::soNguyen(vecPhan[TRUONG_HH_SO_LUONG], "So luong", SO_LUONG_TON_TOI_THIEU,
+                           SO_LUONG_TOI_DA, lSoLuong, strLoi))
     {
         return false;
     }

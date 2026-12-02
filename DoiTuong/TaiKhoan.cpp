@@ -33,10 +33,10 @@ bool TaiKhoan::taoTuChuoi(const string& strDong, TaiKhoan& ketQua)
     {
         return false;
     }
-    if (vecPhan[0].empty() || vecPhan[1].empty())
+    if (vecPhan[TRUONG_TK_USER].empty() || vecPhan[TRUONG_TK_MAT_KHAU].empty())
     {
         return false;
     }
-    ketQua = TaiKhoan(vecPhan[0], vecPhan[1]);
+    ketQua = TaiKhoan(vecPhan[TRUONG_TK_USER], vecPhan[TRUONG_TK_MAT_KHAU]);
     return true;
 }

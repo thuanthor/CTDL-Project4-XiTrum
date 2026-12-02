@@ -82,7 +82,7 @@ void GiaoDien::inBanner()
     };
     const string strTenShop = "LANG XI TRUM SHOP";
     cout << "\n";
-    GiaoDien::inVien(0, RONG_BANNER, XANH_NGOC);
+    GiaoDien::inVien(VIEN_TREN, RONG_BANNER, XANH_NGOC);
     GiaoDien::inDongKhung("", RONG_BANNER, XANH_NGOC, MAC_DINH, true);
     for (int iHang = 0; iHang < SO_DONG_LOGO; ++iHang)
     {
@@ -102,16 +102,16 @@ void GiaoDien::inBanner()
     GiaoDien::inDongKhung("Website thuong mai dien tu", RONG_BANNER, XANH_NGOC, TRANG, true);
     GiaoDien::inDongKhung("Mon Cau truc du lieu - Project 4 (PRO_CTDL_4)", RONG_BANNER, XANH_NGOC, XANH_LA, true);
     GiaoDien::inDongKhung("", RONG_BANNER, XANH_NGOC, MAC_DINH, true);
-    GiaoDien::inVien(2, RONG_BANNER, XANH_NGOC);
+    GiaoDien::inVien(VIEN_DUOI, RONG_BANNER, XANH_NGOC);
 }
 
 void GiaoDien::inTieuDe(const string& strTieuDe, const MauSac eMau)
 {
     int iRong = max(RONG_MENU_TOI_THIEU, GiaoDien::doRongHienThi(strTieuDe) + RONG_TIEU_DE_DEM);
     cout << "\n";
-    GiaoDien::inVien(0, iRong, eMau);
+    GiaoDien::inVien(VIEN_TREN, iRong, eMau);
     GiaoDien::inDongKhung(strTieuDe, iRong, eMau, VANG, true);
-    GiaoDien::inVien(2, iRong, eMau);
+    GiaoDien::inVien(VIEN_DUOI, iRong, eMau);
 }
 
 void GiaoDien::inTieuDeDangNhap()
@@ -148,32 +148,31 @@ void GiaoDien::inMenu(const string& strTieuDe, const vector<string>& vecMuc,
     }
 
     cout << "\n";
-    GiaoDien::inVien(0, iRong, XANH_NGOC);
+    GiaoDien::inVien(VIEN_TREN, iRong, XANH_NGOC);
     GiaoDien::datMau(XANH_NGOC);
-    cout << "  " << GiaoDien::kyTuKhung(5);
+    cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMauNen(TRANG, XANH_DUONG);
     cout << GiaoDien::canGiua(strTieuDe, iRong);
     GiaoDien::datMau(XANH_NGOC);
-    cout << GiaoDien::kyTuKhung(5);
+    cout << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";
-    GiaoDien::inVien(1, iRong, XANH_NGOC);
+    GiaoDien::inVien(VIEN_GIUA, iRong, XANH_NGOC);
     for (size_t iChiSo = 0; iChiSo < vecMuc.size(); ++iChiSo)
     {
         GiaoDien::inMucMenu(to_string(iChiSo + 1), vecMuc[iChiSo], iRong, VANG, TRANG);
     }
     GiaoDien::inMucMenu("0", strMucThoat, iRong, DO, DO);
-    GiaoDien::inVien(2, iRong, XANH_NGOC);
+    GiaoDien::inVien(VIEN_DUOI, iRong, XANH_NGOC);
 }
 
 void GiaoDien::inBang(const vector<CotBang>& vecCot,
                       const vector<vector<string> >& vecHang,
                       const vector<MauSac>& vecMauHang)
 {
-    const int KY_TU_DOC = 10;
-    GiaoDien::inVienBang(vecCot, 0);
+    GiaoDien::inVienBang(vecCot, VIEN_TREN);
     GiaoDien::datMau(XANH_NGOC);
-    cout << "  " << GiaoDien::kyTuBang(KY_TU_DOC);
+    cout << "  " << GiaoDien::kyTuBang(BANG_DOC);
     for (size_t iCot = 0; iCot < vecCot.size(); ++iCot)
     {
         GiaoDien::datMauNen(TRANG, XANH_DUONG);
@@ -181,17 +180,17 @@ void GiaoDien::inBang(const vector<CotBang>& vecCot,
                                       vecCot[iCot].laCanPhai()) << " ";
         GiaoDien::datMau(MAC_DINH);
         GiaoDien::datMau(XANH_NGOC);
-        cout << GiaoDien::kyTuBang(KY_TU_DOC);
+        cout << GiaoDien::kyTuBang(BANG_DOC);
     }
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";
-    GiaoDien::inVienBang(vecCot, 1);
+    GiaoDien::inVienBang(vecCot, VIEN_GIUA);
 
     for (size_t iHang = 0; iHang < vecHang.size(); ++iHang)
     {
         MauSac eMauChu = (iHang < vecMauHang.size()) ? vecMauHang[iHang] : MAC_DINH;
         GiaoDien::datMau(XANH_NGOC);
-        cout << "  " << GiaoDien::kyTuBang(KY_TU_DOC);
+        cout << "  " << GiaoDien::kyTuBang(BANG_DOC);
         for (size_t iCot = 0; iCot < vecCot.size(); ++iCot)
         {
             string strO = (iCot < vecHang[iHang].size()) ? vecHang[iHang][iCot] : "";
@@ -199,12 +198,12 @@ void GiaoDien::inBang(const vector<CotBang>& vecCot,
             cout << " " << GiaoDien::vuaO(strO, vecCot[iCot].layDoRong(),
                                           vecCot[iCot].laCanPhai()) << " ";
             GiaoDien::datMau(XANH_NGOC);
-            cout << GiaoDien::kyTuBang(KY_TU_DOC);
+            cout << GiaoDien::kyTuBang(BANG_DOC);
         }
         GiaoDien::datMau(MAC_DINH);
         cout << "\n";
     }
-    GiaoDien::inVienBang(vecCot, 2);
+    GiaoDien::inVienBang(vecCot, VIEN_DUOI);
 }
 
 void GiaoDien::inThongTin(const string& strTieuDe,
@@ -225,23 +224,23 @@ void GiaoDien::inThongTin(const string& strTieuDe,
         iRong = max(iRong, iRongDong);
     }
 
-    GiaoDien::inVien(0, iRong, eMau);
+    GiaoDien::inVien(VIEN_TREN, iRong, eMau);
     GiaoDien::datMau(eMau);
-    cout << "  " << GiaoDien::kyTuKhung(5);
+    cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMauNen(TRANG, XANH_DUONG);
     cout << GiaoDien::canGiua(strTieuDe, iRong);
     GiaoDien::datMau(eMau);
-    cout << GiaoDien::kyTuKhung(5);
+    cout << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";
-    GiaoDien::inVien(1, iRong, eMau);
+    GiaoDien::inVien(VIEN_GIUA, iRong, eMau);
 
     for (size_t iChiSo = 0; iChiSo < vecTruong.size(); ++iChiSo)
     {
         const string& strNhan = vecTruong[iChiSo].first;
         const string& strGiaTri = vecTruong[iChiSo].second;
         GiaoDien::datMau(eMau);
-        cout << "  " << GiaoDien::kyTuKhung(5) << " ";
+        cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC) << " ";
         GiaoDien::datMau(VANG);
         cout << strNhan << GiaoDien::khoangTrang(iRongNhan - GiaoDien::doRongHienThi(strNhan));
         GiaoDien::datMau(XAM);
@@ -250,11 +249,11 @@ void GiaoDien::inThongTin(const string& strTieuDe,
         cout << strGiaTri << GiaoDien::khoangTrang(iRong - iRongNhan - BU_LE_PHAI -
                                                    GiaoDien::doRongHienThi(strGiaTri));
         GiaoDien::datMau(eMau);
-        cout << GiaoDien::kyTuKhung(5);
+        cout << GiaoDien::kyTuKhung(KHUNG_DOC);
         GiaoDien::datMau(MAC_DINH);
         cout << "\n";
     }
-    GiaoDien::inVien(2, iRong, eMau);
+    GiaoDien::inVien(VIEN_DUOI, iRong, eMau);
 }
 
 void GiaoDien::inDongNoiBat(const string& strNhan, const string& strGiaTri)
@@ -411,7 +410,10 @@ bool& GiaoDien::mauHoatDong()
 
 int GiaoDien::maAnsi(const MauSac eMau)
 {
-    static const int BANG_MA_ANSI[] = {7, 1, 2, 3, 4, 5, 6, 7, 7, 0};
+    static const int BANG_MA_ANSI[] = {
+        MA_ANSI_TRANG, MA_ANSI_DO, MA_ANSI_XANH_LA, MA_ANSI_VANG, MA_ANSI_XANH_DUONG,
+        MA_ANSI_TIM, MA_ANSI_XANH_NGOC, MA_ANSI_TRANG, MA_ANSI_TRANG, MA_ANSI_DEN
+    };
     return BANG_MA_ANSI[eMau];
 }
 
@@ -441,12 +443,11 @@ string GiaoDien::lapChuoi(const string& strMau, const int iSoLan)
 
 int GiaoDien::doRongHienThi(const string& strChuoi)
 {
-    const unsigned char MAT_NA_UTF8 = 0xC0;
-    const unsigned char TIEP_NOI_UTF8 = 0x80;
     int iDem = 0;
     for (size_t iViTri = 0; iViTri < strChuoi.size(); ++iViTri)
     {
-        if ((static_cast<unsigned char>(strChuoi[iViTri]) & MAT_NA_UTF8) != TIEP_NOI_UTF8)
+        if ((static_cast<unsigned char>(strChuoi[iViTri]) & UTF8_MAT_NA_TIEP_NOI) !=
+            UTF8_GIA_TRI_TIEP_NOI)
         {
             ++iDem;
         }
@@ -461,14 +462,12 @@ string GiaoDien::canGiua(const string& strChuoi, const int iRong)
     {
         return strChuoi;
     }
-    int iTrai = (iRong - iDoRong) / 2;
+    int iTrai = (iRong - iDoRong) / HE_SO_CAN_GIUA;
     return GiaoDien::khoangTrang(iTrai) + strChuoi + GiaoDien::khoangTrang(iRong - iDoRong - iTrai);
 }
 
 string GiaoDien::vuaO(const string& strChuoi, const int iRong, const bool bCanPhai)
 {
-    const unsigned char MAT_NA_UTF8 = 0xC0;
-    const unsigned char TIEP_NOI_UTF8 = 0x80;
     string strCat = strChuoi;
     if (GiaoDien::doRongHienThi(strChuoi) > iRong)
     {
@@ -479,7 +478,8 @@ string GiaoDien::vuaO(const string& strChuoi, const int iRong, const bool bCanPh
         {
             size_t iSoByte = 1;
             while (iViTri + iSoByte < strChuoi.size() &&
-                   (static_cast<unsigned char>(strChuoi[iViTri + iSoByte]) & MAT_NA_UTF8) == TIEP_NOI_UTF8)
+                   (static_cast<unsigned char>(strChuoi[iViTri + iSoByte]) & UTF8_MAT_NA_TIEP_NOI) ==
+                       UTF8_GIA_TRI_TIEP_NOI)
             {
                 ++iSoByte;
             }
@@ -493,17 +493,17 @@ string GiaoDien::vuaO(const string& strChuoi, const int iRong, const bool bCanPh
     return bCanPhai ? (strDemKhoang + strCat) : (strCat + strDemKhoang);
 }
 
-string GiaoDien::kyTuKhung(const int iLoai)
+string GiaoDien::kyTuKhung(const KyTuKhung eLoai)
 {
     static const char* KHUNG_UNICODE[] = {
         "\xE2\x95\x94", "\xE2\x95\x97", "\xE2\x95\x9A", "\xE2\x95\x9D",
         "\xE2\x95\x90", "\xE2\x95\x91", "\xE2\x95\xA0", "\xE2\x95\xA3"
     };
     static const char* KHUNG_ASCII[] = {"+", "+", "+", "+", "-", "|", "+", "+"};
-    return GiaoDien::dungKhungUnicode() ? KHUNG_UNICODE[iLoai] : KHUNG_ASCII[iLoai];
+    return GiaoDien::dungKhungUnicode() ? KHUNG_UNICODE[eLoai] : KHUNG_ASCII[eLoai];
 }
 
-string GiaoDien::kyTuBang(const int iLoai)
+string GiaoDien::kyTuBang(const KyTuBang eLoai)
 {
     static const char* BANG_UNICODE[] = {
         "\xE2\x94\x8C", "\xE2\x94\xAC", "\xE2\x94\x90", "\xE2\x94\x9C",
@@ -511,15 +511,33 @@ string GiaoDien::kyTuBang(const int iLoai)
         "\xE2\x94\x98", "\xE2\x94\x80", "\xE2\x94\x82"
     };
     static const char* BANG_ASCII[] = {"+", "+", "+", "+", "+", "+", "+", "+", "+", "-", "|"};
-    return GiaoDien::dungKhungUnicode() ? BANG_UNICODE[iLoai] : BANG_ASCII[iLoai];
+    return GiaoDien::dungKhungUnicode() ? BANG_UNICODE[eLoai] : BANG_ASCII[eLoai];
 }
 
-void GiaoDien::inVien(const int iViTri, const int iRong, const MauSac eMau)
+void GiaoDien::inVien(const ViTriVien eViTri, const int iRong, const MauSac eMau)
 {
-    string strTrai = GiaoDien::kyTuKhung(iViTri == 0 ? 0 : (iViTri == 1 ? 6 : 2));
-    string strPhai = GiaoDien::kyTuKhung(iViTri == 0 ? 1 : (iViTri == 1 ? 7 : 3));
+    KyTuKhung eTrai = KHUNG_GOC_DUOI_TRAI;
+    KyTuKhung ePhai = KHUNG_GOC_DUOI_PHAI;
+    switch (eViTri)
+    {
+        case VIEN_TREN:
+            eTrai = KHUNG_GOC_TREN_TRAI;
+            ePhai = KHUNG_GOC_TREN_PHAI;
+            break;
+        case VIEN_GIUA:
+            eTrai = KHUNG_NOI_TRAI;
+            ePhai = KHUNG_NOI_PHAI;
+            break;
+        case VIEN_DUOI:
+        default:
+            eTrai = KHUNG_GOC_DUOI_TRAI;
+            ePhai = KHUNG_GOC_DUOI_PHAI;
+            break;
+    }
     GiaoDien::datMau(eMau);
-    cout << "  " << strTrai << GiaoDien::lapChuoi(GiaoDien::kyTuKhung(4), iRong) << strPhai << "\n";
+    cout << "  " << GiaoDien::kyTuKhung(eTrai)
+         << GiaoDien::lapChuoi(GiaoDien::kyTuKhung(KHUNG_NGANG), iRong)
+         << GiaoDien::kyTuKhung(ePhai) << "\n";
     GiaoDien::datMau(MAC_DINH);
 }
 
@@ -527,7 +545,7 @@ void GiaoDien::inDongKhung(const string& strNoiDung, const int iRong,
                            const MauSac eMauKhung, const MauSac eMauChu, const bool bGiua)
 {
     GiaoDien::datMau(eMauKhung);
-    cout << "  " << GiaoDien::kyTuKhung(5);
+    cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(eMauChu);
     if (bGiua)
     {
@@ -539,7 +557,7 @@ void GiaoDien::inDongKhung(const string& strNoiDung, const int iRong,
         cout << strDong << GiaoDien::khoangTrang(iRong - GiaoDien::doRongHienThi(strDong));
     }
     GiaoDien::datMau(eMauKhung);
-    cout << GiaoDien::kyTuKhung(5);
+    cout << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";
 }
@@ -548,30 +566,48 @@ void GiaoDien::inMucMenu(const string& strSo, const string& strChu, const int iR
                          const MauSac eMauSo, const MauSac eMauChu)
 {
     GiaoDien::datMau(XANH_NGOC);
-    cout << "  " << GiaoDien::kyTuKhung(5);
+    cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(eMauSo);
     cout << "  [" << strSo << "] ";
     GiaoDien::datMau(eMauChu);
     cout << strChu << GiaoDien::khoangTrang(iRong - RONG_NHAN_MENU - GiaoDien::doRongHienThi(strChu));
     GiaoDien::datMau(XANH_NGOC);
-    cout << GiaoDien::kyTuKhung(5);
+    cout << GiaoDien::kyTuKhung(KHUNG_DOC);
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";
 }
 
-void GiaoDien::inVienBang(const vector<CotBang>& vecCot, const int iViTri)
+void GiaoDien::inVienBang(const vector<CotBang>& vecCot, const ViTriVien eViTri)
 {
-    const int KY_TU_NGANG = 9;
-    int iTrai = (iViTri == 0) ? 0 : ((iViTri == 1) ? 3 : 6);
-    int iGiua = (iViTri == 0) ? 1 : ((iViTri == 1) ? 4 : 7);
-    int iPhai = (iViTri == 0) ? 2 : ((iViTri == 1) ? 5 : 8);
+    KyTuBang eTrai = BANG_GOC_DUOI_TRAI;
+    KyTuBang eGiua = BANG_NOI_DUOI;
+    KyTuBang ePhai = BANG_GOC_DUOI_PHAI;
+    switch (eViTri)
+    {
+        case VIEN_TREN:
+            eTrai = BANG_GOC_TREN_TRAI;
+            eGiua = BANG_NOI_TREN;
+            ePhai = BANG_GOC_TREN_PHAI;
+            break;
+        case VIEN_GIUA:
+            eTrai = BANG_NOI_TRAI;
+            eGiua = BANG_NOI_GIUA;
+            ePhai = BANG_NOI_PHAI;
+            break;
+        case VIEN_DUOI:
+        default:
+            eTrai = BANG_GOC_DUOI_TRAI;
+            eGiua = BANG_NOI_DUOI;
+            ePhai = BANG_GOC_DUOI_PHAI;
+            break;
+    }
     GiaoDien::datMau(XANH_NGOC);
-    cout << "  " << GiaoDien::kyTuBang(iTrai);
+    cout << "  " << GiaoDien::kyTuBang(eTrai);
     for (size_t iCot = 0; iCot < vecCot.size(); ++iCot)
     {
-        int iKyTuNoi = (iCot + 1 == vecCot.size()) ? iPhai : iGiua;
-        cout << GiaoDien::lapChuoi(GiaoDien::kyTuBang(KY_TU_NGANG), vecCot[iCot].layDoRong() + 2)
-             << GiaoDien::kyTuBang(iKyTuNoi);
+        KyTuBang eKyTuNoi = (iCot + 1 == vecCot.size()) ? ePhai : eGiua;
+        cout << GiaoDien::lapChuoi(GiaoDien::kyTuBang(BANG_NGANG), vecCot[iCot].layDoRong() + DEM_O_BANG)
+             << GiaoDien::kyTuBang(eKyTuNoi);
     }
     GiaoDien::datMau(MAC_DINH);
     cout << "\n";

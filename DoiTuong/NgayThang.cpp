@@ -8,7 +8,7 @@
 
 using namespace std;
 
-NgayThang::NgayThang() : _iNgay(1), _iThang(1), _iNam(2000)
+NgayThang::NgayThang() : _iNgay(NGAY_MAC_DINH), _iThang(THANG_MAC_DINH), _iNam(NAM_MAC_DINH)
 {
 }
 
@@ -43,8 +43,15 @@ bool NgayThang::laNamNhuan(const int iNam)
 
 int NgayThang::soNgayTrongThang(const int iThang, const int iNam)
 {
+    if (iThang < THANG_TOI_THIEU || iThang > THANG_TOI_DA)
+    {
+        return 0;
+    }
     static const int SO_NGAY_MOI_THANG[SO_THANG_TRONG_NAM] = {
-        31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
+        NGAY_THANG_THUONG_31, NGAY_THANG_HAI_THUONG, NGAY_THANG_THUONG_31,
+        NGAY_THANG_THUONG_30, NGAY_THANG_THUONG_31,  NGAY_THANG_THUONG_30,
+        NGAY_THANG_THUONG_31, NGAY_THANG_THUONG_31,  NGAY_THANG_THUONG_30,
+        NGAY_THANG_THUONG_31, NGAY_THANG_THUONG_30,  NGAY_THANG_THUONG_31
     };
     if (iThang == THANG_HAI && NgayThang::laNamNhuan(iNam))
     {
@@ -64,7 +71,7 @@ bool NgayThang::hopLe() const
         return false;
     }
     int iSoNgayToiDa = NgayThang::soNgayTrongThang(this->_iThang, this->_iNam);
-    return (this->_iNgay >= 1 && this->_iNgay <= iSoNgayToiDa);
+    return (this->_iNgay >= NGAY_TOI_THIEU && this->_iNgay <= iSoNgayToiDa);
 }
 
 bool NgayThang::lonHon(const NgayThang& khac) const
@@ -114,20 +121,23 @@ bool NgayThang::taoTuChuoi(const string& strChuoi, NgayThang& ketQua)
             return false;
         }
     }
-    if (vecPhan[0].empty() || static_cast<int>(vecPhan[0].size()) > DO_DAI_NGAY_THANG_TOI_DA)
+    if (vecPhan[TRUONG_NGAY].empty() ||
+        static_cast<int>(vecPhan[TRUONG_NGAY].size()) > DO_DAI_NGAY_THANG_TOI_DA)
     {
         return false;
     }
-    if (vecPhan[1].empty() || static_cast<int>(vecPhan[1].size()) > DO_DAI_NGAY_THANG_TOI_DA)
+    if (vecPhan[TRUONG_THANG].empty() ||
+        static_cast<int>(vecPhan[TRUONG_THANG].size()) > DO_DAI_NGAY_THANG_TOI_DA)
     {
         return false;
     }
-    if (static_cast<int>(vecPhan[2].size()) != DO_DAI_NAM)
+    if (static_cast<int>(vecPhan[TRUONG_NAM].size()) != DO_DAI_NAM)
     {
         return false;
     }
 
-    NgayThang ngayTam(stoi(vecPhan[0]), stoi(vecPhan[1]), stoi(vecPhan[2]));
+    NgayThang ngayTam(stoi(vecPhan[TRUONG_NGAY]), stoi(vecPhan[TRUONG_THANG]),
+                      stoi(vecPhan[TRUONG_NAM]));
     if (!ngayTam.hopLe())
     {
         return false;
