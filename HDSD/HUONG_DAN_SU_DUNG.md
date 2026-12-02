@@ -57,21 +57,21 @@ flowchart TD
 
 | Nhóm | Tên file | Vai trò & Nội dung cài đặt |
 | :--- | :--- | :--- |
-| **Chương 2 (Thuật toán)** | `CauTrucDuLieu/ThuatToan.h` | Cài đặt `template` cho **Selection Sort** (`sapXepChon`) và **Linear Search** (`timKiemTuyenTinh`). |
-| **Chương 3 (DSLK Đơn)** | `CauTrucDuLieu/Node.h`, `CauTrucDuLieu/DanhSachLienKet.h` | Lớp `template` Danh sách liên kết đơn quản lí danh sách tài khoản Admin và các mục hàng trong từng đơn hàng. |
-| **Chương 4 (Hàng đợi)** | `CauTrucDuLieu/HangDoi.h` | Lớp `template` Hàng đợi **FIFO** (`them`, `layDau`, `boDau`) quản lí các đơn hàng đang chờ xử lí. |
-| **Chương 5 (Cây BST)** | `CauTrucDuLieu/NutCay.h`, `CauTrucDuLieu/CayNhiPhanTimKiem.h` | Lớp `template` Cây nhị phân tìm kiếm (**BST**) lưu trữ hàng hóa theo khóa `Mã hàng` (hỗ trợ chèn, tìm kiếm, xóa đủ 3 trường hợp, duyệt trung thứ tự `LNR`). |
-| **Đối tượng dữ liệu** | `DoiTuong/HangHoa.h/.cpp` | Lớp biểu diễn Hàng hóa (Mã hàng, Tên hàng, Nơi SX, Màu sắc, Giá bán, Ngày nhập kho, Số lượng). |
-| | `DoiTuong/MucDonHang.h/.cpp` | Lớp biểu diễn 1 dòng mặt hàng trong đơn (Mã hàng, Số lượng đặt, Thành tiền). |
-| | `DoiTuong/DonHang.h/.cpp` | Lớp biểu diễn Đơn hàng (STT đơn, Tên khách, Địa chỉ, SĐT, Ngày đặt, Tổng tiền, Danh sách các `MucDonHang`). |
-| | `DoiTuong/TaiKhoan.h/.cpp` | Lớp biểu diễn Tài khoản quản lí (`user`, `password`). |
-| | `DoiTuong/NgayThang.h/.cpp` | Lớp xử lí ngày tháng `dd/mm/yyyy` (kiểm tra năm nhuận, số ngày trong tháng, lấy ngày hệ thống). |
-| **Kiểm tra & Tiện ích** | `TienIch/HangSo.h` | Định nghĩa toàn bộ các hằng số giới hạn, độ dài chuẩn, mã phím, chỉ số trường (không hard-code magic number). |
-| | `TienIch/KiemTra.h/.cpp` | Kiểm tra toàn bộ ràng buộc dữ liệu đầu vào (hỗ trợ tên tiếng Việt UTF-8 có dấu) và trả về thông báo lỗi chi tiết. |
-| | `TienIch/XuLiChuoi.h/.cpp` | Xóa UTF-8 BOM/CR, đếm ký tự UTF-8, cắt khoảng trắng, chuyển chữ hoa/thường, tách chuỗi, định dạng tiền tệ VNĐ. |
-| **Giao diện & Điều khiển** | `GiaoDien/CotBang.h/.cpp`, `GiaoDien/GiaoDien.h/.cpp` | Vẽ banner, khung menu, bảng kẻ ô có màu ANSI/UTF-8, màn hình đăng nhập chuẩn đề bài (khung/tiêu đề vàng, nhãn xanh lá, mật khẩu `*`, bắt phím `ESC`). |
-| | `NghiepVu/CuaHang.h/.cpp` | Trung tâm xử lí nghiệp vụ cửa hàng và đọc/ghi 3 file trong `DuLieu/`. |
-| | `NghiepVu/UngDung.h/.cpp`, `main.cpp` | Khởi chạy chương trình và điều hướng hệ thống menu chính / menu con. |
+| **Chương 2 (Thuật toán)** | `src/CauTrucDuLieu/ThuatToan.h` | Cài đặt `template` cho **Selection Sort** (`sapXepChon`) và **Linear Search** (`timKiemTuyenTinh`). |
+| **Chương 3 (DSLK Đơn)** | `src/CauTrucDuLieu/Node.h`, `src/CauTrucDuLieu/DanhSachLienKet.h` | Lớp `template` Danh sách liên kết đơn quản lí danh sách tài khoản Admin và các mục hàng trong từng đơn hàng. |
+| **Chương 4 (Hàng đợi)** | `src/CauTrucDuLieu/HangDoi.h` | Lớp `template` Hàng đợi **FIFO** (`them`, `layDau`, `boDau`) quản lí các đơn hàng đang chờ xử lí. |
+| **Chương 5 (Cây BST)** | `src/CauTrucDuLieu/NutCay.h`, `src/CauTrucDuLieu/CayNhiPhanTimKiem.h` | Lớp `template` Cây nhị phân tìm kiếm (**BST**) lưu trữ hàng hóa theo khóa `Mã hàng` (hỗ trợ chèn, tìm kiếm, xóa đủ 3 trường hợp, duyệt trung thứ tự `LNR`). |
+| **Đối tượng dữ liệu** | `src/DoiTuong/HangHoa.h/.cpp` | Lớp biểu diễn Hàng hóa (Mã hàng, Tên hàng, Nơi SX, Màu sắc, Giá bán, Ngày nhập kho, Số lượng). |
+| | `src/DoiTuong/MucDonHang.h/.cpp` | Lớp biểu diễn 1 dòng mặt hàng trong đơn (Mã hàng, Số lượng đặt, Thành tiền). |
+| | `src/DoiTuong/DonHang.h/.cpp` | Lớp biểu diễn Đơn hàng (STT đơn, Tên khách, Địa chỉ, SĐT, Ngày đặt, Tổng tiền, Danh sách các `MucDonHang`). |
+| | `src/DoiTuong/TaiKhoan.h/.cpp` | Lớp biểu diễn Tài khoản quản lí (`user`, `password`). |
+| | `src/DoiTuong/NgayThang.h/.cpp` | Lớp xử lí ngày tháng `dd/mm/yyyy` (kiểm tra năm nhuận, số ngày trong tháng, lấy ngày hệ thống). |
+| **Kiểm tra & Tiện ích** | `src/TienIch/HangSo.h` | Định nghĩa toàn bộ các hằng số giới hạn, độ dài chuẩn, mã phím, chỉ số trường (không hard-code magic number). |
+| | `src/TienIch/KiemTra.h/.cpp` | Kiểm tra toàn bộ ràng buộc dữ liệu đầu vào (hỗ trợ tên tiếng Việt UTF-8 có dấu) và trả về thông báo lỗi chi tiết. |
+| | `src/TienIch/XuLiChuoi.h/.cpp` | Xóa UTF-8 BOM/CR, đếm ký tự UTF-8, cắt khoảng trắng, chuyển chữ hoa/thường, tách chuỗi, định dạng tiền tệ VNĐ. |
+| **Giao diện & Điều khiển** | `src/GiaoDien/CotBang.h/.cpp`, `src/GiaoDien/GiaoDien.h/.cpp` | Vẽ banner, khung menu, bảng kẻ ô có màu ANSI/UTF-8, màn hình đăng nhập chuẩn đề bài (khung/tiêu đề vàng, nhãn xanh lá, mật khẩu `*`, bắt phím `ESC`). |
+| | `src/NghiepVu/CuaHang.h/.cpp` | Trung tâm xử lí nghiệp vụ cửa hàng và đọc/ghi 3 file trong `DuLieu/`. |
+| | `src/NghiepVu/UngDung.h/.cpp`, `main.cpp` | Khởi chạy chương trình và điều hướng hệ thống menu chính / menu con. |
 | **Tài liệu & Kiểm thử** | `TaiLieu/BANG_TU_VIET_TAT.md`, `tests/*.ps1` | Bảng thống kê từ viết tắt & tiền tố Hungarian Notation; bộ script kiểm thử tự động trên Windows. |
 
 ---
@@ -84,13 +84,13 @@ flowchart TD
 ### Cách 1: Chạy trực tiếp trên VS Code (Khuyên dùng)
 1. Mở **VS Code**, chọn **File $\rightarrow$ Open Folder...** và chọn thư mục gốc của dự án (`CTDL-Project4-XiTrum`).
 2. Mở file `main.cpp` và nhấn phím **`F5`** (hoặc tổ hợp **`Ctrl + Shift + B`** để build).
-3. Cấu hình trong `.vscode/tasks.json` và `.vscode/launch.json` sẽ tự động biên dịch toàn bộ mã nguồn đa thư mục và khởi chạy `main.exe`. *(Lưu ý: nếu máy dùng MinGW/WinLibs ở thư mục khác thay vì MSYS2 `C:\msys64\ucrt64\bin`, hãy dùng Cách 2 bên dưới hoặc đổi `command` sang `g++`).*
+3. Cấu hình trong `.vscode/tasks.json` và `.vscode/launch.json` sẽ tự động biên dịch toàn bộ mã nguồn trong `src/` và khởi chạy `main.exe`. *(Lưu ý: nếu máy dùng MinGW/WinLibs ở thư mục khác thay vì MSYS2 `C:\msys64\ucrt64\bin`, hãy dùng Cách 2 bên dưới hoặc đổi `command` sang `g++`).*
 
 ### Cách 2: Biên dịch bằng dòng lệnh (Terminal / PowerShell / CMD / Git Bash)
 Mở Terminal tại thư mục gốc dự án và chạy lệnh:
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -g -ICauTrucDuLieu -IDoiTuong -ITienIch -IGiaoDien -INghiepVu main.cpp DoiTuong/*.cpp TienIch/*.cpp GiaoDien/*.cpp NghiepVu/*.cpp -o main.exe
+g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch -Isrc/GiaoDien -Isrc/NghiepVu main.cpp src/DoiTuong/*.cpp src/TienIch/*.cpp src/GiaoDien/*.cpp src/NghiepVu/*.cpp -o main.exe
 ./main.exe
 ```
 
