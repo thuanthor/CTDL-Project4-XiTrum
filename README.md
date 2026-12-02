@@ -4,6 +4,7 @@
 ![Paradigm](https://img.shields.io/badge/Architecture-OOP%20%2B%20Template-2ea44f)
 ![Standard](https://img.shields.io/badge/Coding%20Standard-HCMUE%20V2-orange)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20Console%20(UTF--8%2FANSI)-0078D6)
+![License](https://img.shields.io/badge/License-MIT-eab308)
 
 Đồ án môn **Cấu trúc dữ liệu & Giải thuật** (Mã đề tài: **`PRO_CTDL_4`**) mô phỏng hệ thống quản lý bán hàng trực tuyến của một website thương mại điện tử. Dự án được thiết kế hoàn toàn theo hướng đối tượng (**OOP**) kết hợp khuôn hình (**C++ Template**), tự cài đặt các cấu trúc dữ liệu cốt lõi và tuân thủ nghiêm ngặt **C++ Coding Standard Version 2**.
 
@@ -57,6 +58,8 @@ CTDL-Project4-XiTrum/
 │   └── TienIch/                    # HangSo, KiemTra (kiểm tra ràng buộc), XuLiChuoi
 ├── tests/                          # Bộ script PowerShell kiểm thử tự động toàn diện
 ├── .gitignore
+├── CONTRIBUTING.md                 # Quy trình đóng góp, phân nhánh, kiểm thử & chuẩn C++ V2
+├── SECURITY.md                     # Chính sách bảo mật & an toàn dữ liệu
 ├── main.cpp                        # Điểm khởi chạy chương trình
 └── README.md
 ```
@@ -114,4 +117,6 @@ powershell -ExecutionPolicy Bypass -File tests\chuan_code_v2_test.ps1
 
 - <img src="https://api.iconify.design/lucide/file-text.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
 - <img src="https://api.iconify.design/lucide/languages.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)
+- <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%238b5cf6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn đóng góp & Quy chuẩn mã nguồn (`CONTRIBUTING.md`)](CONTRIBUTING.md)
 - <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23f59e0b" width="18" height="18" align="absmiddle" alt="" /> [Chính sách Bảo mật & An toàn dữ liệu (`SECURITY.md`)](SECURITY.md)
+- <img src="https://api.iconify.design/lucide/scale.svg?color=%23ef4444" width="18" height="18" align="absmiddle" alt="" /> [Giấy phép mã nguồn mở MIT (`LICENSE`)](LICENSE)
