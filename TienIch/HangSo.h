@@ -1,6 +1,8 @@
 #ifndef HANGSO_H_INCLUDED_
 #define HANGSO_H_INCLUDED_
 
+#include <cstddef>
+
 // Cac hang so kich thuoc va rang buoc du lieu
 const int DO_DAI_MA_HANG = 4;
 const int DO_DAI_SO_DIEN_THOAI = 10;
@@ -27,6 +29,18 @@ const long long THANH_TIEN_TOI_DA = 1000000000000LL;
 // Cac hang so he thong va giao dien
 const int SO_LAN_DANG_NHAP_TOI_DA = 3;
 const unsigned int MA_TRANG_UTF8 = 65001U;
+const unsigned char UTF8_GIOI_HAN_ASCII = 0x80;
+const unsigned char UTF8_MAT_NA_TIEP_NOI = 0xC0;
+const unsigned char UTF8_GIA_TRI_TIEP_NOI = 0x80;
+const unsigned char UTF8_DAU_2_BYTE_MIN = 0xC2;
+const unsigned char UTF8_DAU_2_BYTE_MAX = 0xDF;
+const unsigned char UTF8_DAU_3_BYTE_MIN = 0xE0;
+const unsigned char UTF8_DAU_3_BYTE_MAX = 0xEF;
+const unsigned char UTF8_DAU_4_BYTE_MIN = 0xF0;
+const unsigned char UTF8_DAU_4_BYTE_MAX = 0xF4;
+const size_t UTF8_DO_DAI_2_BYTE = 2;
+const size_t UTF8_DO_DAI_3_BYTE = 3;
+const size_t UTF8_DO_DAI_4_BYTE = 4;
 const int PHIM_CTRL_C = 3;
 const int PHIM_BACKSPACE = 8;
 const int PHIM_ENTER_LF = 10;

@@ -48,19 +48,34 @@ bool KiemTra::tenKhachHang(const string& strVao, string& strKetQua, string& strL
     {
         return false;
     }
-    if (static_cast<int>(strKetQua.size()) < DO_DAI_TEN_TOI_THIEU)
+    if (XuLiChuoi::demKyTuUtf8(strKetQua) < DO_DAI_TEN_TOI_THIEU)
     {
         strLoi = "Ten khach hang khong hop le: phai co it nhat 2 ky tu.";
         return false;
     }
-    for (size_t iViTri = 0; iViTri < strKetQua.size(); ++iViTri)
+    size_t iViTri = 0;
+    while (iViTri < strKetQua.size())
     {
         unsigned char cKyTu = static_cast<unsigned char>(strKetQua[iViTri]);
-        if (!isalpha(cKyTu) && cKyTu != ' ')
+        if (cKyTu < UTF8_GIOI_HAN_ASCII)
         {
-            strLoi = "Ten khach hang khong hop le: chi duoc gom chu cai va khoang trang "
-                     "(khong chua chu so hoac ky tu dac biet).";
-            return false;
+            if (!isalpha(cKyTu) && cKyTu != ' ')
+            {
+                strLoi = "Ten khach hang khong hop le: chi duoc gom chu cai va khoang trang "
+                         "(khong chua chu so hoac ky tu dac biet).";
+                return false;
+            }
+            ++iViTri;
+        }
+        else
+        {
+            size_t iSoByte = 0;
+            if (!XuLiChuoi::kiemTraKyTuUtf8DaByte(strKetQua, iViTri, iSoByte))
+            {
+                strLoi = "Ten khach hang khong hop le: chuoi UTF-8 khong dung dinh dang.";
+                return false;
+            }
+            iViTri += iSoByte;
         }
     }
     return true;

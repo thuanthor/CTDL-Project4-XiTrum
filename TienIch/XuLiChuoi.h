@@ -20,6 +20,19 @@ public:
     static void xoaUtf8Bom(std::string& strChuoi);
 
     /**********************************************************
+     * @Description Dem so ky tu UTF-8 (codepoint) trong chuoi
+     * @return      So ky tu hien thi UTF-8
+     **********************************************************/
+    static int demKyTuUtf8(const std::string& strChuoi);
+
+    /**********************************************************
+     * @Description Kiem tra mot chuoi byte UTF-8 da byte tai vi tri iViTri
+     * @return      true neu la chuoi UTF-8 hop le va gan so byte vao iSoByte
+     **********************************************************/
+    static bool kiemTraKyTuUtf8DaByte(const std::string& strChuoi, const size_t iViTri,
+                                      size_t& iSoByte);
+
+    /**********************************************************
      * @Description Cat bo khoang trang thua o dau va cuoi chuoi
      * @return      Chuoi da duoc cat khoang trang hai dau
      **********************************************************/

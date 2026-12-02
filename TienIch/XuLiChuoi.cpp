@@ -3,6 +3,8 @@
 #include <cctype>
 #include <sstream>
 
+#include "HangSo.h"
+
 using namespace std;
 
 void XuLiChuoi::xoaKyTuCR(string& strChuoi)
@@ -20,6 +22,60 @@ void XuLiChuoi::xoaUtf8Bom(string& strChuoi)
     {
         strChuoi.erase(0, UTF8_BOM.size());
     }
+}
+
+int XuLiChuoi::demKyTuUtf8(const string& strChuoi)
+{
+    int iDem = 0;
+    for (size_t iViTri = 0; iViTri < strChuoi.size(); ++iViTri)
+    {
+        unsigned char cByte = static_cast<unsigned char>(strChuoi[iViTri]);
+        if ((cByte & UTF8_MAT_NA_TIEP_NOI) != UTF8_GIA_TRI_TIEP_NOI)
+        {
+            ++iDem;
+        }
+    }
+    return iDem;
+}
+
+bool XuLiChuoi::kiemTraKyTuUtf8DaByte(const string& strChuoi, const size_t iViTri, size_t& iSoByte)
+{
+    if (iViTri >= strChuoi.size())
+    {
+        return false;
+    }
+    unsigned char cDau = static_cast<unsigned char>(strChuoi[iViTri]);
+    iSoByte = 0;
+    if (cDau >= UTF8_DAU_2_BYTE_MIN && cDau <= UTF8_DAU_2_BYTE_MAX)
+    {
+        iSoByte = UTF8_DO_DAI_2_BYTE;
+    }
+    else if (cDau >= UTF8_DAU_3_BYTE_MIN && cDau <= UTF8_DAU_3_BYTE_MAX)
+    {
+        iSoByte = UTF8_DO_DAI_3_BYTE;
+    }
+    else if (cDau >= UTF8_DAU_4_BYTE_MIN && cDau <= UTF8_DAU_4_BYTE_MAX)
+    {
+        iSoByte = UTF8_DO_DAI_4_BYTE;
+    }
+    else
+    {
+        return false;
+    }
+
+    if (iViTri + iSoByte > strChuoi.size())
+    {
+        return false;
+    }
+    for (size_t iBu = 1; iBu < iSoByte; ++iBu)
+    {
+        unsigned char cTiep = static_cast<unsigned char>(strChuoi[iViTri + iBu]);
+        if ((cTiep & UTF8_MAT_NA_TIEP_NOI) != UTF8_GIA_TRI_TIEP_NOI)
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 string XuLiChuoi::catKhoangTrang(const string& strChuoi)
