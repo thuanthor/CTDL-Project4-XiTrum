@@ -1,4 +1,4 @@
-# <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt="" /> Chương Trình Quản Lý Bán Hàng Online — Làng Xì Trum Shop (`PRO_CTDL_4`)
+# <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt="" /> Chương Trình Quản Lý Bán Hàng Online — Làng Xì Trum Shop
 
 ![Language](https://img.shields.io/badge/C%2B%2B-11-00599C?logo=cplusplus&logoColor=white)
 ![Paradigm](https://img.shields.io/badge/Architecture-OOP%20%2B%20Template-2ea44f)
