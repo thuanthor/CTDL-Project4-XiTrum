@@ -153,6 +153,7 @@ void GiaoDien::inMenu(const string& strTieuDe, const vector<string>& vecMuc,
 	cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
 	GiaoDien::datMauNen(TRANG, XANH_DUONG);
 	cout << GiaoDien::canGiua(strTieuDe, iRong);
+	GiaoDien::datMau(MAC_DINH);
 	GiaoDien::datMau(XANH_NGOC);
 	cout << GiaoDien::kyTuKhung(KHUNG_DOC);
 	GiaoDien::datMau(MAC_DINH);
@@ -229,6 +230,7 @@ void GiaoDien::inThongTin(const string& strTieuDe,
 	cout << "  " << GiaoDien::kyTuKhung(KHUNG_DOC);
 	GiaoDien::datMauNen(TRANG, XANH_DUONG);
 	cout << GiaoDien::canGiua(strTieuDe, iRong);
+	GiaoDien::datMau(MAC_DINH);
 	GiaoDien::datMau(eMau);
 	cout << GiaoDien::kyTuKhung(KHUNG_DOC);
 	GiaoDien::datMau(MAC_DINH);
