@@ -25,7 +25,7 @@ public:
 	};
 
 	/**********************************************************
-	 * @Description Khoi tao console Windows UTF-8 va che do mau ANSI
+	 * @Description Khoi tao console Windows UTF-8 (nhap/xuat) va che do mau ANSI
 	 * @return      void
 	 **********************************************************/
 	static void khoiTao();
@@ -127,7 +127,7 @@ public:
 	static void thongBaoThongTin(const std::string& strNoiDung);
 
 	/**********************************************************
-	 * @Description Kiem tra luong nhap chuan cin da ket thuc (EOF) hay chua
+	 * @Description Kiem tra luong nhap chuan (console/cin) da ket thuc (EOF) hay chua
 	 * @return      true neu da het du lieu vao, false neu con
 	 **********************************************************/
 	static bool hetDuLieuVao();
@@ -197,6 +197,24 @@ private:
 	 * @return      Tham chieu bool cho biet mau ANSI co hoat dong
 	 **********************************************************/
 	static bool& mauHoatDong();
+
+	/**********************************************************
+	 * @Description Lay tham chieu co trang thai ket thuc du lieu vao (EOF) cua console
+	 * @return      Tham chieu bool cho biet luong console da het du lieu
+	 **********************************************************/
+	static bool& trangThaiHetDuLieu();
+
+	/**********************************************************
+	 * @Description Doc mot dong tu Windows Console bang ReadConsoleW (UTF-16 -> UTF-8)
+	 * @return      true neu doc qua Windows Console, false neu stdin la pipe/file
+	 **********************************************************/
+	static bool docDongConsoleUtf8(std::string& strKetQua);
+
+	/**********************************************************
+	 * @Description Doc mot dong van ban (tu dong chon ReadConsoleW hoac getline)
+	 * @return      Chuoi UTF-8 da bo '\r'/'\n' cuoi dong
+	 **********************************************************/
+	static std::string docDong();
 
 	/**********************************************************
 	 * @Description Anh xa MauSac sang ma mau co ban ANSI (0..7)

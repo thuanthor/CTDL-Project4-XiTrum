@@ -41,6 +41,7 @@ const long long THANH_TIEN_TOI_DA = 1000000000000LL;
 // Cac hang so he thong, UTF-8 va giao dien
 const int SO_LAN_DANG_NHAP_TOI_DA = 3;
 const unsigned int MA_TRANG_UTF8 = 65001U;
+const unsigned int KICH_THUOC_BO_DEM_CONSOLE = 1024U;
 const unsigned char UTF8_GIOI_HAN_ASCII = 0x80;
 const unsigned char UTF8_MAT_NA_TIEP_NOI = 0xC0;
 const unsigned char UTF8_GIA_TRI_TIEP_NOI = 0x80;
@@ -58,9 +59,11 @@ const int PHIM_CTRL_C = 3;
 const int PHIM_BACKSPACE = 8;
 const int PHIM_ENTER_LF = 10;
 const int PHIM_ENTER_CR = 13;
+const int PHIM_CTRL_Z = 26;
 const int PHIM_ESC = 27;
 const int KY_TU_IN_DUOC_DAU = 32;
 const int KY_TU_IN_DUOC_CUOI = 126;
+const int KY_TU_DEL = 127;
 const int PHIM_DAC_BIET_0 = 0;
 const int PHIM_DAC_BIET_224 = 224;
 
