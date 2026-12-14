@@ -1,4 +1,4 @@
-# Kiem thu tu dong ho tro ten khach hang tieng Viet co dau UTF-8
+﻿# Kiem thu tu dong ho tro ten khach hang tieng Viet co dau UTF-8
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $PSScriptRoot
@@ -29,7 +29,21 @@ try {
     if ($BuildOut) { throw "Phat hien canh bao:`n$BuildOut" }
 
     $DataDir = Join-Path $TempDir "DuLieu"
-    Copy-Item -Path (Join-Path $Root "DuLieu") -Destination $DataDir -Recurse -Force
+    New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $FixtureHH = @(
+        "A001|Ao thun nam|Viet Nam|Den|150000|10/10/2026|50",
+        "A002|Quan jean nu|Viet Nam|Xanh|350000|15/10/2026|30"
+    ) -join "`n"
+    $FixtureDH = @(
+        "#NEXT|3",
+        "1|Nguyen Van An|12 Le Loi, Quan 1, TP.HCM|0901234567|11/11/2026|450000|A001:3:450000",
+        "2|Tran Thi Binh|45 Nguyen Hue, Quan 1, TP.HCM|0912345678|12/11/2026|350000|A002:1:350000"
+    ) -join "`n"
+    $FixtureAD = @("admin|admin123", "user1|12345678") -join "`n"
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "HangHoa.txt"), $FixtureHH + "`n", $Utf8NoBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "DonHang.txt"), $FixtureDH + "`n", $Utf8NoBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "Admin.txt"), $FixtureAD + "`n", $Utf8NoBom)
 
     function Invoke-App([string]$InputText) {
         $Psi = New-Object System.Diagnostics.ProcessStartInfo

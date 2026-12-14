@@ -211,19 +211,33 @@ int main(int argc, char** argv)
     $HBuild = & g++ -std=c++11 $HarnessCpp -o $HarnessExe 2>&1
     if ($LASTEXITCODE -ne 0) { throw "Build harness that bai:`n$HBuild" }
 
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $FixtureHH = @(
+        "A001|Ao thun nam|Viet Nam|Den|150000|10/10/2026|50",
+        "A002|Quan jean nu|Viet Nam|Xanh|350000|15/10/2026|30"
+    ) -join "`n"
+    $FixtureDH = @(
+        "#NEXT|3",
+        "1|Nguyen Van An|12 Le Loi, Quan 1, TP.HCM|0901234567|11/11/2026|450000|A001:3:450000",
+        "2|Tran Thi Binh|45 Nguyen Hue, Quan 1, TP.HCM|0912345678|12/11/2026|350000|A002:1:350000"
+    ) -join "`n"
+    $FixtureAD = @("admin|admin123", "user1|12345678") -join "`n"
+
     $Work437 = Join-Path $TempDir "work437"
     $Work65001 = Join-Path $TempDir "work65001"
-    New-Item -ItemType Directory -Path $Work437 -Force | Out-Null
-    New-Item -ItemType Directory -Path $Work65001 -Force | Out-Null
-    Copy-Item -Path (Join-Path $Root "DuLieu") -Destination (Join-Path $Work437 "DuLieu") -Recurse -Force
-    Copy-Item -Path (Join-Path $Root "DuLieu") -Destination (Join-Path $Work65001 "DuLieu") -Recurse -Force
+    foreach ($W in @($Work437, $Work65001)) {
+        $WData = Join-Path $W "DuLieu"
+        New-Item -ItemType Directory -Path $WData -Force | Out-Null
+        [System.IO.File]::WriteAllText((Join-Path $WData "HangHoa.txt"), $FixtureHH + "`n", $Utf8NoBom)
+        [System.IO.File]::WriteAllText((Join-Path $WData "DonHang.txt"), $FixtureDH + "`n", $Utf8NoBom)
+        [System.IO.File]::WriteAllText((Join-Path $WData "Admin.txt"), $FixtureAD + "`n", $Utf8NoBom)
+    }
 
     & $HarnessExe $ExePath $Work437 $Work65001
     if ($LASTEXITCODE -ne 0) {
         throw "Kiem tra Console UTF-8 that bai (code=${LASTEXITCODE}: +100=CP65001, 4=ThieuTen, 8=ThieuDiaChi, 16=LechVienPhai, 32=ExitCode)"
     }
 
-    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     $ExpectedName = "Thi$([char]0x1EC7)n Ph$([char]0x00FA)c"
     $ExpectedAddr = "25 nguy$([char]0x1EC5)n tr$([char]0x00E3)i"
     $ExpectedLinePart = "3|$ExpectedName|$ExpectedAddr|0987654321|"

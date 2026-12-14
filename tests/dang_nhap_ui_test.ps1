@@ -30,7 +30,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Build app that bai:`n$BuildOut" }
     if ($BuildOut) { throw "Canh bao bien dich:`n$BuildOut" }
 
-    Copy-Item -Path (Join-Path $Root "DuLieu") -Destination (Join-Path $TempDir "DuLieu") -Recurse -Force
+    $DataDir = Join-Path $TempDir "DuLieu"
+    New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "HangHoa.txt"), "A001|Ao thun nam|Viet Nam|Den|150000|10/10/2026|50`n", $Utf8NoBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "DonHang.txt"), "#NEXT|1`n", $Utf8NoBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "Admin.txt"), "admin|admin123`nuser1|12345678`n", $Utf8NoBom)
 
     $HarnessCode = @'
 #include <windows.h>
