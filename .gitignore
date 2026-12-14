@@ -11,8 +11,17 @@
 *.log
 *.tmp
 *.bak
+~$*.doc
+~$*.docx
 .env
 .env.*
+
+# Large demo videos (hosted on Google Drive; exceed GitHub 100 MB limit)
+*.mov
+*.mp4
+*.mkv
+*.avi
+*.wmv
 
 # Python test caches
 __pycache__/

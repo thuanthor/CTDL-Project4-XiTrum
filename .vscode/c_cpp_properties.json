@@ -4,11 +4,11 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/src/CauTrucDuLieu",
-                "${workspaceFolder}/src/DoiTuong",
-                "${workspaceFolder}/src/TienIch",
-                "${workspaceFolder}/src/GiaoDien",
-                "${workspaceFolder}/src/NghiepVu"
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/CauTrucDuLieu",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/DoiTuong",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/TienIch",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/GiaoDien",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/NghiepVu"
             ],
             "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
             "cStandard": "c11",

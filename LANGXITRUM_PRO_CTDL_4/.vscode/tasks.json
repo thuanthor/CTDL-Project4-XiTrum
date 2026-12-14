@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe build project",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++11",
+                "-Wall",
+                "-Wextra",
+                "-fdiagnostics-color=always",
+                "-g",
+                "-I${workspaceFolder}/src/CauTrucDuLieu",
+                "-I${workspaceFolder}/src/DoiTuong",
+                "-I${workspaceFolder}/src/TienIch",
+                "-I${workspaceFolder}/src/GiaoDien",
+                "-I${workspaceFolder}/src/NghiepVu",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/src/DoiTuong/*.cpp",
+                "${workspaceFolder}/src/TienIch/*.cpp",
+                "${workspaceFolder}/src/GiaoDien/*.cpp",
+                "${workspaceFolder}/src/NghiepVu/*.cpp",
+                "-o",
+                "${workspaceFolder}/main.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

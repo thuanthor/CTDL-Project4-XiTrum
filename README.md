@@ -39,29 +39,34 @@
 
 ```text
 CTDL-Project4-XiTrum/
-├── .vscode/                        # Cấu hình build & debug nhanh trên VS Code (F5 / Ctrl+Shift+B)
-├── DuLieu/                         # Dữ liệu lưu trữ bền vững (hỗ trợ đọc an toàn UTF-8 & BOM)
-│   ├── Admin.txt                   # Danh sách tài khoản nhân viên quản lý
-│   ├── DonHang.txt                 # Danh sách các đơn hàng đang chờ xử lý (FIFO)
-│   └── HangHoa.txt                 # Danh mục hàng hóa và số lượng tồn kho
-├── HDSD/
-│   └── HUONG_DAN_SU_DUNG.md        # Tài liệu hướng dẫn sử dụng & kịch bản demo chi tiết
-├── TaiLieu/
-│   ├── BANG_TU_VIET_TAT.md         # Bảng thống kê từ viết tắt & quy ước Hungarian Notation
-│   ├── README.txt                  # Tóm tắt cấu trúc dạng văn bản thuần
-│   └── QUY TẮC CỦA THẦY/           # Đề bài gốc & tài liệu C++ Coding Standard V2
-├── src/                            # Mã nguồn C++ (mỗi lớp tách riêng .h và .cpp)
-│   ├── CauTrucDuLieu/              # Node, DanhSachLienKet, HangDoi, NutCay, CayNhiPhanTimKiem, ThuatToan
-│   ├── DoiTuong/                   # HangHoa, DonHang, MucDonHang, TaiKhoan, NgayThang
-│   ├── GiaoDien/                   # GiaoDien, CotBang (bảng màu ANSI, khung menu, ẩn mật khẩu *)
-│   ├── NghiepVu/                   # CuaHang (nghiệp vụ & đọc/ghi file), UngDung (vòng lặp điều phối)
-│   └── TienIch/                    # HangSo, KiemTra (kiểm tra ràng buộc), XuLiChuoi
-├── tests/                          # Bộ script PowerShell kiểm thử tự động toàn diện
+├── .vscode/                                        # Cấu hình build/debug nhanh khi mở thư mục gốc repo
+├── LANGXITRUM_PRO_CTDL_4/                          # Thư mục nộp bài chuẩn format TenNhom_TenProject
+│   ├── .vscode/                                    # Cấu hình build/debug khi mở trực tiếp thư mục nộp bài
+│   ├── BaoCao_PRO_CTDL_4_LangXiTrum_V2.docx        # Báo cáo đồ án (theo chuẩn MauBaoCao.docx)
+│   ├── LINK_VIDEO_DEMO.txt                         # Liên kết Google Drive video demo có thuyết minh
+│   ├── DuLieu/                                     # Dữ liệu lưu trữ bền vững (hỗ trợ đọc an toàn UTF-8 & BOM)
+│   │   ├── Admin.txt                               # Danh sách tài khoản nhân viên quản lý
+│   │   ├── DonHang.txt                             # Danh sách các đơn hàng đang chờ xử lý (FIFO)
+│   │   └── HangHoa.txt                             # Danh mục hàng hóa và số lượng tồn kho
+│   ├── HDSD/
+│   │   └── HUONG_DAN_SU_DUNG.md                    # Tài liệu hướng dẫn sử dụng & kịch bản demo chi tiết
+│   ├── TaiLieu/
+│   │   ├── BANG_TU_VIET_TAT.md                     # Bảng thống kê từ viết tắt & quy ước Hungarian Notation
+│   │   ├── KichBan_QuayVideo_LangXiTrum.md         # Kịch bản thuyết minh quay video demo
+│   │   ├── README.txt                              # Tóm tắt cấu trúc dạng văn bản thuần
+│   │   └── QUY TẮC CỦA THẦY/                       # Đề bài gốc, MauBaoCao.docx & C++ Coding Standard V2
+│   ├── src/                                        # Mã nguồn C++ (mỗi lớp tách riêng .h và .cpp)
+│   │   ├── CauTrucDuLieu/                          # Node, DanhSachLienKet, HangDoi, NutCay, CayNhiPhanTimKiem, ThuatToan
+│   │   ├── DoiTuong/                               # HangHoa, DonHang, MucDonHang, TaiKhoan, NgayThang
+│   │   ├── GiaoDien/                               # GiaoDien, CotBang (bảng màu ANSI, ReadConsoleW UTF-8, ẩn mật khẩu *)
+│   │   ├── NghiepVu/                               # CuaHang (nghiệp vụ & đọc/ghi file), UngDung (vòng lặp điều phối)
+│   │   └── TienIch/                                # HangSo, KiemTra (kiểm tra ràng buộc), XuLiChuoi
+│   ├── tests/                                      # Bộ 8 script PowerShell kiểm thử tự động toàn diện
+│   └── main.cpp                                    # Điểm khởi chạy chương trình
 ├── .gitignore
-├── CONTRIBUTING.md                 # Quy trình đóng góp, phân nhánh, kiểm thử & chuẩn C++ V2
-├── LICENSE                         # Giấy phép mã nguồn mở MIT
-├── SECURITY.md                     # Chính sách bảo mật & an toàn dữ liệu
-├── main.cpp                        # Điểm khởi chạy chương trình
+├── CONTRIBUTING.md                                 # Quy trình đóng góp, phân nhánh, kiểm thử & chuẩn C++ V2
+├── LICENSE                                         # Giấy phép mã nguồn mở MIT
+├── SECURITY.md                                     # Chính sách bảo mật & an toàn dữ liệu
 └── README.md
 ```
 
@@ -70,18 +75,19 @@ CTDL-Project4-XiTrum/
 ## <img src="https://api.iconify.design/lucide/rocket.svg?color=%23ef4444" width="22" height="22" align="absmiddle" alt="" /> Hướng dẫn biên dịch & Khởi chạy
 
 > [!IMPORTANT]
-> Luôn khởi chạy `main.exe` tại **thư mục gốc của dự án** (`CTDL-Project4-XiTrum`) để chương trình đọc/ghi đúng đường dẫn tương đối `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt` và `DuLieu/Admin.txt`.
+> Luôn khởi chạy `main.exe` tại thư mục **`LANGXITRUM_PRO_CTDL_4`** để chương trình đọc/ghi đúng đường dẫn tương đối `DuLieu/HangHoa.txt`, `DuLieu/DonHang.txt` và `DuLieu/Admin.txt`.
 
 ### Cách 1: Biên dịch bằng dòng lệnh (`MinGW-w64` / `MSYS2 g++`)
-Mở Terminal (PowerShell / CMD / Git Bash) tại thư mục gốc của dự án và chạy:
+Mở Terminal (PowerShell / CMD / Git Bash) tại thư mục `LANGXITRUM_PRO_CTDL_4` và chạy:
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch -Isrc/GiaoDien -Isrc/NghiepVu main.cpp src/DoiTuong/*.cpp src/TienIch/*.cpp src/GiaoDien/*.cpp src/NghiepVu/*.cpp -o main.exe
+cd LANGXITRUM_PRO_CTDL_4
+g++ -std=c++11 -Wall -Wextra -pedantic -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch -Isrc/GiaoDien -Isrc/NghiepVu main.cpp src/DoiTuong/*.cpp src/TienIch/*.cpp src/GiaoDien/*.cpp src/NghiepVu/*.cpp -o main.exe
 ./main.exe
 ```
 
 ### Cách 2: Chạy trực tiếp trên Visual Studio Code
-1. Mở **VS Code**, chọn **File -> Open Folder...** và trỏ vào thư mục `CTDL-Project4-XiTrum`.
+1. Mở **VS Code**, chọn **File -> Open Folder...** và trỏ vào thư mục `LANGXITRUM_PRO_CTDL_4` (hoặc thư mục gốc repo).
 2. Mở tệp `main.cpp` và nhấn **`F5`** (hoặc **`Ctrl + Shift + B`** để chỉ biên dịch).
 3. *(Lưu ý: `.vscode/tasks.json` mặc định trỏ tới `C:\msys64\ucrt64\bin\g++.exe`; nếu trình biên dịch `g++` trên máy bạn nằm ở thư mục khác trong `PATH`, có thể đổi trường `"command"` thành `"g++"`).*
 
@@ -105,19 +111,28 @@ g++ -std=c++11 -Wall -Wextra -g -Isrc/CauTrucDuLieu -Isrc/DoiTuong -Isrc/TienIch
 
 ## <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%2306b6d4" width="22" height="22" align="absmiddle" alt="" /> Kiểm thử tự động
 
-Dự án đi kèm bộ kịch bản kiểm thử tự động trong thư mục `tests/` (kiểm tra chuẩn code V2, giao diện đăng nhập, phím `ESC`, tính tổng tiền đơn nhiều mặt hàng, xử lý UTF-8/BOM và luồng nghiệp vụ đầu-cuối). Chạy tại thư mục gốc bằng PowerShell:
+Dự án đi kèm bộ 8 kịch bản kiểm thử tự động trong thư mục `LANGXITRUM_PRO_CTDL_4/tests/` (kiểm tra chuẩn code V2, giao diện đăng nhập, phím `ESC`, nhập/hiển thị tiếng Việt UTF-8 trên WinAPI Console thật, tính tổng tiền đơn nhiều mặt hàng, xử lý UTF-8/BOM và luồng nghiệp vụ đầu-cuối). Chạy tại thư mục `LANGXITRUM_PRO_CTDL_4` bằng PowerShell:
 
 ```powershell
+cd LANGXITRUM_PRO_CTDL_4
 powershell -ExecutionPolicy Bypass -File tests\he_thong_toan_dien_test.ps1
 powershell -ExecutionPolicy Bypass -File tests\chuan_code_v2_test.ps1
 ```
 
 ---
 
+## <img src="https://api.iconify.design/lucide/video.svg?color=%23ef4444" width="22" height="22" align="absmiddle" alt="" /> Video Demo & Báo cáo
+
+- **Báo cáo đồ án:** [`LANGXITRUM_PRO_CTDL_4/BaoCao_PRO_CTDL_4_LangXiTrum_V2.docx`](LANGXITRUM_PRO_CTDL_4/BaoCao_PRO_CTDL_4_LangXiTrum_V2.docx)
+- **Thư mục Google Drive chứa video demo:** https://drive.google.com/drive/folders/1Khj9K_00N0ZHntzsYFATMdT3fTInHcvy
+- **Link trực tiếp video demo có thuyết minh:** https://drive.google.com/file/d/1sdJptSDvwIGhEby3p83i8OrvDSf36W5P/view?usp=sharing
+
+---
+
 ## <img src="https://api.iconify.design/lucide/book-open.svg?color=%233b82f6" width="22" height="22" align="absmiddle" alt="" /> Tài liệu tham khảo nội bộ
 
-- <img src="https://api.iconify.design/lucide/file-text.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`HDSD/HUONG_DAN_SU_DUNG.md`)](HDSD/HUONG_DAN_SU_DUNG.md)
-- <img src="https://api.iconify.design/lucide/languages.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`TaiLieu/BANG_TU_VIET_TAT.md`)](TaiLieu/BANG_TU_VIET_TAT.md)
+- <img src="https://api.iconify.design/lucide/file-text.svg?color=%233b82f6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn sử dụng & Kịch bản Demo chi tiết (`LANGXITRUM_PRO_CTDL_4/HDSD/HUONG_DAN_SU_DUNG.md`)](LANGXITRUM_PRO_CTDL_4/HDSD/HUONG_DAN_SU_DUNG.md)
+- <img src="https://api.iconify.design/lucide/languages.svg?color=%2310b981" width="18" height="18" align="absmiddle" alt="" /> [Bảng từ viết tắt & Quy ước tiền tố Hungarian (`LANGXITRUM_PRO_CTDL_4/TaiLieu/BANG_TU_VIET_TAT.md`)](LANGXITRUM_PRO_CTDL_4/TaiLieu/BANG_TU_VIET_TAT.md)
 - <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%238b5cf6" width="18" height="18" align="absmiddle" alt="" /> [Hướng dẫn đóng góp & Quy chuẩn mã nguồn (`CONTRIBUTING.md`)](CONTRIBUTING.md)
 - <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23f59e0b" width="18" height="18" align="absmiddle" alt="" /> [Chính sách Bảo mật & An toàn dữ liệu (`SECURITY.md`)](SECURITY.md)
 - <img src="https://api.iconify.design/lucide/scale.svg?color=%23ef4444" width="18" height="18" align="absmiddle" alt="" /> [Giấy phép mã nguồn mở MIT (`LICENSE`)](LICENSE)

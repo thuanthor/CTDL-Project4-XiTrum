@@ -11,21 +11,21 @@
                 "-Wextra",
                 "-fdiagnostics-color=always",
                 "-g",
-                "-I${workspaceFolder}/src/CauTrucDuLieu",
-                "-I${workspaceFolder}/src/DoiTuong",
-                "-I${workspaceFolder}/src/TienIch",
-                "-I${workspaceFolder}/src/GiaoDien",
-                "-I${workspaceFolder}/src/NghiepVu",
-                "${workspaceFolder}/main.cpp",
-                "${workspaceFolder}/src/DoiTuong/*.cpp",
-                "${workspaceFolder}/src/TienIch/*.cpp",
-                "${workspaceFolder}/src/GiaoDien/*.cpp",
-                "${workspaceFolder}/src/NghiepVu/*.cpp",
+                "-I${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/CauTrucDuLieu",
+                "-I${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/DoiTuong",
+                "-I${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/TienIch",
+                "-I${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/GiaoDien",
+                "-I${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/NghiepVu",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/main.cpp",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/DoiTuong/*.cpp",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/TienIch/*.cpp",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/GiaoDien/*.cpp",
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/src/NghiepVu/*.cpp",
                 "-o",
-                "${workspaceFolder}/main.exe"
+                "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4/main.exe"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}/LANGXITRUM_PRO_CTDL_4"
             },
             "problemMatcher": [
                 "$gcc"
