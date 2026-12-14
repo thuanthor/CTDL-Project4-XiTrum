@@ -22,6 +22,7 @@ using namespace std;
 
 void GiaoDien::khoiTao()
 {
+	SetConsoleCP(MA_TRANG_UTF8);
 	SetConsoleOutputCP(MA_TRANG_UTF8);
 	HANDLE hDauRa = GetStdHandle(STD_OUTPUT_HANDLE);
 	DWORD dwCheDo = 0;
@@ -291,7 +292,7 @@ void GiaoDien::thongBaoThongTin(const string& strNoiDung)
 
 bool GiaoDien::hetDuLieuVao()
 {
-	return cin.eof();
+	return (GiaoDien::trangThaiHetDuLieu() || cin.eof());
 }
 
 string GiaoDien::nhapDong(const string& strNhan)
@@ -300,16 +301,7 @@ string GiaoDien::nhapDong(const string& strNhan)
 	cout << strNhan;
 	GiaoDien::datMau(MAC_DINH);
 	cout << flush;
-	string strDong = "";
-	if (!getline(cin, strDong))
-	{
-		strDong.clear();
-	}
-	if (!strDong.empty() && strDong[strDong.size() - 1] == '\r')
-	{
-		strDong.erase(strDong.size() - 1);
-	}
-	return strDong;
+	return GiaoDien::docDong();
 }
 
 bool GiaoDien::hoiCoKhong(const string& strCauHoi)
@@ -338,8 +330,7 @@ void GiaoDien::tamDung(const string& strNhan)
 	GiaoDien::datMau(XAM);
 	cout << "\n  " << strNhan << flush;
 	GiaoDien::datMau(MAC_DINH);
-	string strBoQua = "";
-	getline(cin, strBoQua);
+	GiaoDien::docDong();
 }
 
 bool GiaoDien::nhapDangNhap(const string& strNhan, const bool bAnMatKhau, string& strKetQua,
@@ -410,6 +401,102 @@ bool& GiaoDien::mauHoatDong()
 	return bHoatDong;
 }
 
+bool& GiaoDien::trangThaiHetDuLieu()
+{
+	static bool bHetDuLieu = false;
+	return bHetDuLieu;
+}
+
+bool GiaoDien::docDongConsoleUtf8(string& strKetQua)
+{
+	HANDLE hDauVao = GetStdHandle(STD_INPUT_HANDLE);
+	DWORD dwCheDoVao = 0;
+	if (hDauVao == INVALID_HANDLE_VALUE || hDauVao == NULL ||
+		!GetConsoleMode(hDauVao, &dwCheDoVao))
+	{
+		return false;
+	}
+
+	strKetQua.clear();
+	wstring wstrDong = L"";
+	wchar_t wcsBoDem[KICH_THUOC_BO_DEM_CONSOLE];
+	bool bDaDocDuLieu = false;
+
+	while (true)
+	{
+		DWORD dwSoKyTu = 0;
+		if (!ReadConsoleW(hDauVao, wcsBoDem, KICH_THUOC_BO_DEM_CONSOLE, &dwSoKyTu, NULL))
+		{
+			if (!bDaDocDuLieu)
+			{
+				GiaoDien::trangThaiHetDuLieu() = true;
+			}
+			return true;
+		}
+		if (dwSoKyTu == 0)
+		{
+			if (!bDaDocDuLieu)
+			{
+				GiaoDien::trangThaiHetDuLieu() = true;
+			}
+			return true;
+		}
+		bDaDocDuLieu = true;
+		wstrDong.append(wcsBoDem, static_cast<size_t>(dwSoKyTu));
+		if (wcsBoDem[dwSoKyTu - 1] == L'\n' || dwSoKyTu < KICH_THUOC_BO_DEM_CONSOLE)
+		{
+			break;
+		}
+	}
+
+	if (!wstrDong.empty() && wstrDong[0] == static_cast<wchar_t>(PHIM_CTRL_Z))
+	{
+		GiaoDien::trangThaiHetDuLieu() = true;
+		return true;
+	}
+
+	while (!wstrDong.empty() &&
+		   (wstrDong[wstrDong.size() - 1] == L'\n' || wstrDong[wstrDong.size() - 1] == L'\r'))
+	{
+		wstrDong.erase(wstrDong.size() - 1);
+	}
+
+	if (wstrDong.empty())
+	{
+		return true;
+	}
+
+	int iSoByteUtf8 = WideCharToMultiByte(MA_TRANG_UTF8, 0, wstrDong.c_str(),
+										  static_cast<int>(wstrDong.size()),
+										  NULL, 0, NULL, NULL);
+	if (iSoByteUtf8 > 0)
+	{
+		strKetQua.assign(static_cast<size_t>(iSoByteUtf8), '\0');
+		WideCharToMultiByte(MA_TRANG_UTF8, 0, wstrDong.c_str(),
+							static_cast<int>(wstrDong.size()),
+							&strKetQua[0], iSoByteUtf8, NULL, NULL);
+	}
+	return true;
+}
+
+string GiaoDien::docDong()
+{
+	string strDong = "";
+	if (GiaoDien::docDongConsoleUtf8(strDong))
+	{
+		return strDong;
+	}
+	if (!getline(cin, strDong))
+	{
+		strDong.clear();
+	}
+	if (!strDong.empty() && strDong[strDong.size() - 1] == '\r')
+	{
+		strDong.erase(strDong.size() - 1);
+	}
+	return strDong;
+}
+
 int GiaoDien::maAnsi(const MauSac eMau)
 {
 	static const int BANG_MA_ANSI[] = {
@@ -448,8 +535,9 @@ int GiaoDien::doRongHienThi(const string& strChuoi)
 	int iDem = 0;
 	for (size_t iViTri = 0; iViTri < strChuoi.size(); ++iViTri)
 	{
-		if ((static_cast<unsigned char>(strChuoi[iViTri]) & UTF8_MAT_NA_TIEP_NOI) !=
-			UTF8_GIA_TRI_TIEP_NOI)
+		unsigned char cByte = static_cast<unsigned char>(strChuoi[iViTri]);
+		if (cByte >= KY_TU_IN_DUOC_DAU && cByte != KY_TU_DEL &&
+			(cByte & UTF8_MAT_NA_TIEP_NOI) != UTF8_GIA_TRI_TIEP_NOI)
 		{
 			++iDem;
 		}
@@ -485,9 +573,13 @@ string GiaoDien::vuaO(const string& strChuoi, const int iRong, const bool bCanPh
 			{
 				++iSoByte;
 			}
-			strCat.append(strChuoi, iViTri, iSoByte);
+			unsigned char cDau = static_cast<unsigned char>(strChuoi[iViTri]);
+			if (cDau >= KY_TU_IN_DUOC_DAU && cDau != KY_TU_DEL)
+			{
+				strCat.append(strChuoi, iViTri, iSoByte);
+				++iDem;
+			}
 			iViTri += iSoByte;
-			++iDem;
 		}
 		strCat += ".";
 	}
