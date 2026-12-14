@@ -200,6 +200,7 @@ finally {
 foreach ($Script in @(
     "utf8_bom_test.ps1",
     "ten_khach_hang_utf8_test.ps1",
+    "console_utf8_dat_hang_test.ps1",
     "don_hang_tong_tien_test.ps1",
     "dang_nhap_esc_test.ps1",
     "dang_nhap_ui_test.ps1",
