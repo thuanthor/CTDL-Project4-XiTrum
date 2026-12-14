@@ -29,7 +29,15 @@ try {
     if ($BuildOut) { throw "Phat hien canh bao:`n$BuildOut" }
 
     $DataDir = Join-Path $TempDir "DuLieu"
-    Copy-Item -Path (Join-Path $Root "DuLieu") -Destination $DataDir -Recurse -Force
+    New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $FixtureHH = @(
+        "A001|Ao thun nam|Viet Nam|Den|150000|10/10/2026|50",
+        "B001|Giay the thao|Trung Quoc|Trang|650000|01/11/2026|20"
+    ) -join "`n"
+    $FixtureAD = @("admin|admin123", "user1|12345678") -join "`n"
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "HangHoa.txt"), $FixtureHH + "`n", $Utf8NoBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "Admin.txt"), $FixtureAD + "`n", $Utf8NoBom)
 
     # Ghi DonHang.txt gom 1 dong hop le + 3 dong loi (TongTien chu rac, TongTien am, TongTien lech tong muc)
     $DonHangContent = @(

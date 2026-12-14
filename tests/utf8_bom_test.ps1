@@ -34,18 +34,28 @@ try {
 
     $DataDir = Join-Path $TempDir "DuLieu"
     New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
-    $Bom = [byte[]](0xEF, 0xBB, 0xBF)
+    $Utf8WithBom = New-Object System.Text.UTF8Encoding($true)
 
-    foreach ($Name in @("HangHoa.txt", "DonHang.txt", "Admin.txt")) {
-        $Raw = [System.IO.File]::ReadAllBytes((Join-Path $Root "DuLieu\$Name"))
-        if ($Raw.Length -lt 3 -or $Raw[0] -ne 0xEF -or $Raw[1] -ne 0xBB -or $Raw[2] -ne 0xBF) {
-            $WithBom = New-Object byte[] ($Bom.Length + $Raw.Length)
-            [Array]::Copy($Bom, 0, $WithBom, 0, $Bom.Length)
-            [Array]::Copy($Raw, 0, $WithBom, $Bom.Length, $Raw.Length)
-            $Raw = $WithBom
-        }
-        [System.IO.File]::WriteAllBytes((Join-Path $DataDir $Name), $Raw)
-    }
+    $FixtureHH = @(
+        "A001|Ao thun nam|Viet Nam|Den|150000|10/10/2026|50",
+        "A002|Quan jean nu|Viet Nam|Xanh|350000|15/10/2026|30",
+        "B001|Giay the thao|Trung Quoc|Trang|650000|01/11/2026|20",
+        "B002|Dep sandal|Thai Lan|Nau|220000|05/11/2026|0",
+        "C001|Balo laptop|Viet Nam|Xam|480000|20/09/2026|15",
+        "C002|Non luoi trai|Han Quoc|Do|120000|25/10/2026|40",
+        "D001|Dong ho nam|Nhat Ban|Bac|1850000|12/08/2026|8",
+        "D002|Tui xach nu|Y|Hong|950000|30/09/2026|12"
+    ) -join "`n"
+    $FixtureDH = @(
+        "#NEXT|3",
+        "1|Nguyen Van An|12 Le Loi, Quan 1, TP.HCM|0901234567|11/11/2026|450000|A001:3:450000",
+        "2|Tran Thi Binh|45 Nguyen Hue, Quan 1, TP.HCM|0912345678|12/11/2026|1300000|B001:2:1300000"
+    ) -join "`n"
+    $FixtureAD = @("admin|admin123", "user1|12345678") -join "`n"
+
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "HangHoa.txt"), $FixtureHH + "`n", $Utf8WithBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "DonHang.txt"), $FixtureDH + "`n", $Utf8WithBom)
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "Admin.txt"), $FixtureAD + "`n", $Utf8WithBom)
 
     $StdinLines = @(
         "",          # tamDung bat dau
